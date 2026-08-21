@@ -25,12 +25,18 @@ jobs:
 
       - name: Lint
         run: npm run lint
-        continue-on-error: true
 
-      - name: Type check
+      - name: Astro check
+        run: npm run check
+
+      - name: TypeScript check
         run: npm run typecheck
-        continue-on-error: true
 
       - name: Tests
-        run: npm run test
-        continue-on-error: true
+        run: npm run test:run
+
+      - name: Build
+        run: npm run build
+
+      - name: Security audit
+        run: npm audit --audit-level=high

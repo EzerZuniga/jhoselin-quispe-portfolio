@@ -13,6 +13,11 @@ import {
 
 type Theme = "light" | "dark" | "system";
 type ResolvedTheme = "light" | "dark";
+const THEMES: Theme[] = ["light", "dark", "system"];
+
+function isTheme(value: string | null): value is Theme {
+  return value !== null && THEMES.includes(value as Theme);
+}
 
 interface ThemeContextType {
   theme: Theme;
@@ -48,8 +53,8 @@ export function ThemeProvider({
   // Initialize on mount
   useEffect(() => {
     setMounted(true);
-    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-    const initialTheme = stored || defaultTheme;
+    const stored = localStorage.getItem(STORAGE_KEY);
+    const initialTheme = isTheme(stored) ? stored : defaultTheme;
     setThemeState(initialTheme);
     setResolvedTheme(
       initialTheme === "system" ? getSystemTheme() : initialTheme

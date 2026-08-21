@@ -12,6 +12,7 @@
       "@providers/*": ["./src/components/providers/*"],
       "@modules/*": ["./src/modules/*"],
       "@content/*": ["./src/content/*"],
+      "@config/*": ["./src/config/*"],
       "@services/*": ["./src/services/*"],
       "@styles/*": ["./src/styles/*"],
       "@utils/*": ["./src/utils/*"],

@@ -27,7 +27,7 @@ const { content }: Props = Astro.props;
         <div class="space-y-4 sm:space-y-5 order-1 lg:order-2">
           <!-- Name in primary color - naisser.com style -->
           <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-primary uppercase tracking-wide">
-            JHOSELIN QUISPE LUQUE
+            {content.title.toUpperCase()}
           </h2>
           
           <!-- Subtitle -->
@@ -37,22 +37,18 @@ const { content }: Props = Astro.props;
 
           <!-- Description paragraphs - italic style like naisser.com -->
           <div class="space-y-3 sm:space-y-4">
-            <p class="text-muted-foreground leading-relaxed text-sm sm:text-base italic">
-              Estudio Ingeniería Industrial en la Universidad Continental - Cusco, actualmente en el 5to semestre. 
-              Me especializo en análisis y optimización de procesos, con un enfoque en la mejora continua.
-            </p>
-            
-            <p class="text-muted-foreground leading-relaxed text-sm sm:text-base">
-              He participado en diversos proyectos académicos relacionados con metodologías de calidad, 
-              gestión de operaciones y análisis de datos. Mi objetivo es aplicar herramientas de ingeniería 
-              para resolver problemas reales en organizaciones.
-            </p>
-            
-            <p class="text-muted-foreground leading-relaxed text-sm sm:text-base">
-              Me apasiona la Industria 4.0, la Inteligencia Artificial aplicada a procesos industriales 
-              y el análisis de datos para la toma de decisiones. Y en este portafolio quiero compartir 
-              mis proyectos y experiencias con ustedes.
-            </p>
+            {
+              content.paragraphs.map((paragraph, index) => (
+                <p
+                  class:list={[
+                    "text-muted-foreground leading-relaxed text-sm sm:text-base",
+                    index === 0 && "italic",
+                  ]}
+                >
+                  {paragraph}
+                </p>
+              ))
+            }
           </div>
 
           <!-- CTA Buttons - naisser.com style (blue pill buttons) -->

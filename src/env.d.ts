@@ -2,9 +2,7 @@
 /// <reference path="../.astro/types.d.ts" />
 /// <reference types="astro/client" />
 
-// Declaración de módulos para componentes Astro
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 declare module "*.astro" {
-  const component: any;
+  const component: import("astro/runtime/server/index.js").AstroComponentFactory;
   export default component;
 }

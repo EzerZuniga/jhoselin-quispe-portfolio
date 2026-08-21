@@ -1,7 +1,7 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
 import OptimizedImage from "@components/ui/OptimizedImage.astro";
-import { fetchProjectBySlug, fetchProjects } from "@modules/projects";
+import { fetchProjectBySlug, fetchProjectEntryBySlug, fetchProjects } from "@modules/projects";
 import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -19,10 +19,13 @@ if (!slug) {
 }
 
 const project = await fetchProjectBySlug(String(slug));
+const projectEntry = await fetchProjectEntryBySlug(String(slug));
 
-if (!project) {
+if (!project || !projectEntry) {
   return Astro.redirect("/404");
 }
+
+const { Content } = await projectEntry.render();
 
 // Get related projects (same technologies)
 const allProjects = await fetchProjects();
@@ -128,7 +131,7 @@ const relatedProjects = allProjects
 
     <!-- Content -->
     <div class="max-w-3xl mx-auto prose-custom">
-      <slot />
+      <Content />
 
       {
         project.description && (

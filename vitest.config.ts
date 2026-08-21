@@ -10,10 +10,11 @@ const alias = {
   "@providers": path.resolve(rootDir, "src/components/providers"),
   "@modules": path.resolve(rootDir, "src/modules"),
   "@content": path.resolve(rootDir, "src/content"),
+  "@config": path.resolve(rootDir, "src/config"),
   "@services": path.resolve(rootDir, "src/services"),
   "@styles": path.resolve(rootDir, "src/styles"),
   "@utils": path.resolve(rootDir, "src/utils"),
-  "@types": path.resolve(rootDir, "src/types"),
+  "@app-types": path.resolve(rootDir, "src/types"),
   "@seo": path.resolve(rootDir, "src/seo"),
 };
 

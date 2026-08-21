@@ -6,54 +6,45 @@ import BaseLayout from "@layouts/BaseLayout.astro";
   title="Página no encontrada"
   description="La página que buscas no existe o ha sido movida."
 >
-  <main class="min-h-screen flex items-center justify-center p-4">
+  <main class="flex min-h-screen items-center justify-center p-4">
     <!-- Decorative Background -->
     <div class="fixed inset-0 -z-10 overflow-hidden">
-      <div
-        class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl"
-      >
-      </div>
-      <div
-        class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
-      >
-      </div>
+      <div class="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-primary/10 blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
     </div>
 
-    <div class="text-center max-w-lg">
+    <div class="max-w-lg text-center">
       <!-- 404 Number -->
       <div class="relative mb-8">
         <span
-          class="text-[12rem] sm:text-[16rem] font-black text-transparent bg-clip-text bg-gradient-to-br from-primary via-accent to-primary leading-none select-none"
+          class="select-none bg-gradient-to-br from-primary via-accent to-primary bg-clip-text text-[12rem] font-black leading-none text-transparent sm:text-[16rem]"
         >
           404
         </span>
-        <div
-          class="absolute inset-0 flex items-center justify-center pointer-events-none"
-        >
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div
-            class="w-32 h-32 rounded-full border-4 border-dashed border-border animate-spin-slow opacity-50"
+            class="animate-spin-slow h-32 w-32 rounded-full border-4 border-dashed border-border opacity-50"
           >
           </div>
         </div>
       </div>
 
       <!-- Message -->
-      <h1 class="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+      <h1 class="mb-4 text-2xl font-bold text-foreground sm:text-3xl">
         ¡Ups! Página no encontrada
       </h1>
-      <p class="text-lg text-muted-foreground mb-8">
-        Parece que te has perdido. La página que buscas no existe o ha sido
-        movida a otra ubicación.
+      <p class="mb-8 text-lg text-muted-foreground">
+        Parece que te has perdido. La página que buscas no existe o ha sido movida a otra ubicación.
       </p>
 
       <!-- Actions -->
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <div class="flex flex-col justify-center gap-4 sm:flex-row">
         <a
           href="/"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all duration-200"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-medium text-primary-foreground transition-all duration-200 hover:bg-primary/90"
         >
           <svg
-            class="w-5 h-5"
+            class="h-5 w-5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -70,10 +61,10 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 
         <button
           onclick="history.back()"
-          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-secondary text-secondary-foreground font-medium hover:bg-secondary/80 transition-all duration-200"
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-6 py-3 font-medium text-secondary-foreground transition-all duration-200 hover:bg-secondary/80"
         >
           <svg
-            class="w-5 h-5"
+            class="h-5 w-5"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -89,38 +80,18 @@ import BaseLayout from "@layouts/BaseLayout.astro";
       </div>
 
       <!-- Helpful Links -->
-      <div class="mt-12 pt-8 border-t border-border">
-        <p class="text-sm text-muted-foreground mb-4">
-          Tal vez te interese visitar:
-        </p>
+      <div class="mt-12 border-t border-border pt-8">
+        <p class="mb-4 text-sm text-muted-foreground">Tal vez te interese visitar:</p>
         <div class="flex flex-wrap justify-center gap-4">
-          <a
-            href="/projects"
-            class="text-primary hover:underline underline-offset-4"
-          >
+          <a href="/projects" class="text-primary underline-offset-4 hover:underline">
             Proyectos
           </a>
           <span class="text-border">•</span>
-          <a
-            href="/blog"
-            class="text-primary hover:underline underline-offset-4"
-          >
-            Blog
-          </a>
+          <a href="/blog" class="text-primary underline-offset-4 hover:underline"> Blog </a>
           <span class="text-border">•</span>
-          <a
-            href="/about"
-            class="text-primary hover:underline underline-offset-4"
-          >
-            Sobre mí
-          </a>
+          <a href="/about" class="text-primary underline-offset-4 hover:underline"> Sobre mí </a>
           <span class="text-border">•</span>
-          <a
-            href="/contact"
-            class="text-primary hover:underline underline-offset-4"
-          >
-            Contacto
-          </a>
+          <a href="/contact" class="text-primary underline-offset-4 hover:underline"> Contacto </a>
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
-import { EventDetail, fetchEventBySlug, fetchEvents } from "@modules/events";
+import { EventDetail, fetchEventBySlug, fetchEventEntryBySlug, fetchEvents } from "@modules/events";
 import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -18,10 +18,13 @@ if (!slug) {
 }
 
 const event = await fetchEventBySlug(String(slug));
+const eventEntry = await fetchEventEntryBySlug(String(slug));
 
-if (!event) {
+if (!event || !eventEntry) {
   return Astro.redirect("/404");
 }
+
+const { Content } = await eventEntry.render();
 
 // Get other events
 const allEvents = await fetchEvents();
@@ -33,7 +36,9 @@ const otherEvents = allEvents.filter((e) => e.slug !== event.slug).slice(0, 3);
   description={event.summary}
   image={event.image}
 >
-  <EventDetail event={event} />
+  <EventDetail event={event}>
+    <Content />
+  </EventDetail>
 
   <!-- Other Events -->
   {

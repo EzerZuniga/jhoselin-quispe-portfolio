@@ -11,10 +11,7 @@ import {
 import { ProjectGrid, fetchProjects } from "@modules/projects";
 import { EventList, fetchEvents } from "@modules/events";
 
-const [projects, events] = await Promise.all([
-  fetchProjects(),
-  fetchEvents(),
-]);
+const [projects, events] = await Promise.all([fetchProjects(), fetchEvents()]);
 
 // Limit items for homepage
 const featuredProjects = projects.slice(0, 3);
@@ -25,116 +22,168 @@ const recentEvents = events.slice(0, 3);
   title="Jhoselin Quispe Luque | Estudiante de Ingeniería Industrial"
   description="Portafolio académico de Jhoselin Quispe Luque. Estudiante de Ingeniería Industrial en la Universidad Continental - Cusco, enfocada en mejora de procesos y análisis de datos."
 >
-  <!-- Hero Section -->
   <ProfileHeroSection hero={profileHero} />
 
-  <!-- About Section -->
   <ProfileAboutSection content={profileAbout} />
 
-  <!-- Interests/Services Section - naisser.com style -->
   <ProfileInterestsSection interests={profileInterests} />
 
-  <!-- Featured Projects -->
-  <section class="py-16 md:py-20 lg:py-24 bg-background">
+  <section class="bg-background py-16 md:py-20 lg:py-24">
     <div class="container-custom">
-      <div class="text-center mb-10 md:mb-12">
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-foreground uppercase tracking-wide mb-4">
+      <div class="mb-10 text-center md:mb-12">
+        <h2
+          class="mb-4 text-xl font-bold uppercase tracking-wide text-foreground sm:text-2xl md:text-3xl"
+        >
           MIS PROYECTOS
         </h2>
 
-        <!-- Decorative separator like naisser.com -->
-        <div class="flex items-center justify-center gap-2 mb-4">
-          <span class="w-8 h-0.5 bg-primary"></span>
-          <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3" />
-            <circle cx="12" cy="12" r="8" stroke-dasharray="4 4" />
+        <div class="mb-4 flex items-center justify-center gap-2">
+          <span class="h-0.5 w-8 bg-primary"></span>
+          <svg
+            class="h-5 w-5 text-primary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="12" cy="12" r="8" stroke-dasharray="4 4"></circle>
           </svg>
-          <span class="w-8 h-0.5 bg-primary"></span>
+          <span class="h-0.5 w-8 bg-primary"></span>
         </div>
 
-        <p class="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
-          Proyectos desarrollados durante mi formación en Ingeniería Industrial, aplicando metodologías y herramientas de mejora continua.
+        <p class="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
+          Proyectos desarrollados durante mi formación en Ingeniería Industrial, aplicando
+          metodologías y herramientas de mejora continua.
         </p>
       </div>
     </div>
     <ProjectGrid projects={featuredProjects} limit={3} showTitle={false} />
 
     <div class="container-custom mt-10 text-center">
-      <a href="/projects" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
+      <a
+        href="/projects"
+        class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+      >
         Ver todos los proyectos
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
         </svg>
       </a>
     </div>
   </section>
 
-  <!-- Events Section -->
-  {recentEvents.length > 0 && (
-    <section class="py-16 md:py-20 lg:py-24 bg-secondary/30">
-      <div class="container-custom">
-        <div class="text-center mb-10 md:mb-12">
-          <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-foreground uppercase tracking-wide mb-4">
-            EVENTOS Y CAPACITACIONES
-          </h2>
+  {
+    recentEvents.length > 0 && (
+      <section class="bg-secondary/30 py-16 md:py-20 lg:py-24">
+        <div class="container-custom">
+          <div class="mb-10 text-center md:mb-12">
+            <h2 class="mb-4 text-xl font-bold uppercase tracking-wide text-foreground sm:text-2xl md:text-3xl">
+              EVENTOS Y CAPACITACIONES
+            </h2>
 
-          <!-- Decorative separator like naisser.com -->
-          <div class="flex items-center justify-center gap-2 mb-4">
-            <span class="w-8 h-0.5 bg-primary"></span>
-            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="3" />
-              <circle cx="12" cy="12" r="8" stroke-dasharray="4 4" />
-            </svg>
-            <span class="w-8 h-0.5 bg-primary"></span>
+            <div class="mb-4 flex items-center justify-center gap-2">
+              <span class="h-0.5 w-8 bg-primary" />
+              <svg
+                class="h-5 w-5 text-primary"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <circle cx="12" cy="12" r="8" stroke-dasharray="4 4" />
+              </svg>
+              <span class="h-0.5 w-8 bg-primary" />
+            </div>
+
+            <p class="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
+              Congresos, talleres y seminarios que complementan mi formación académica.
+            </p>
           </div>
-
-          <p class="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
-            Congresos, talleres y seminarios que complementan mi formación académica.
-          </p>
         </div>
-      </div>
-      <EventList events={recentEvents} limit={3} showTitle={false} />
+        <EventList events={recentEvents} limit={3} showTitle={false} />
 
-      <div class="container-custom mt-10 text-center">
-        <a href="/events" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
-          Ver todos los eventos
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-      </div>
-    </section>
-  )}
-
-  <!-- CTA Section - naisser.com style -->
-  <section class="py-16 md:py-20 lg:py-24 bg-slate-800 dark:bg-slate-900">
-    <div class="container-custom">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-white uppercase tracking-wide mb-4">
-          CONTACTO
-        </h2>
-
-        <!-- Decorative separator -->
-        <div class="flex items-center justify-center gap-2 mb-4">
-          <span class="w-8 h-0.5 bg-primary"></span>
-          <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3" />
-            <circle cx="12" cy="12" r="8" stroke-dasharray="4 4" />
-          </svg>
-          <span class="w-8 h-0.5 bg-primary"></span>
-        </div>
-
-        <p class="text-white/80 text-sm sm:text-base mb-8 max-w-xl mx-auto">
-          Estoy abierta a oportunidades de prácticas pre-profesionales, proyectos colaborativos y nuevos retos en el área de Ingeniería Industrial.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/contact" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors">
-            Contáctame
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div class="container-custom mt-10 text-center">
+          <a
+            href="/events"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+          >
+            Ver todos los eventos
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
-          <a href="/about" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 border-2 border-white text-white rounded-lg text-sm font-medium hover:bg-white hover:text-slate-800 transition-colors">
+        </div>
+      </section>
+    )
+  }
+
+  <section
+    class="relative overflow-hidden bg-slate-900 bg-cover bg-center bg-no-repeat py-16 md:py-20 lg:py-24"
+    style="background-image: url('/images/contacto.png');"
+  >
+    <div class="bg-slate-950/72 absolute inset-0" aria-hidden="true"></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/25 to-slate-950/50"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="container-custom relative">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2
+          class="mb-4 text-xl font-bold uppercase tracking-wide text-white sm:text-2xl md:text-3xl"
+        >
+          CONTACTO
+        </h2>
+
+        <div class="mb-4 flex items-center justify-center gap-2">
+          <span class="h-0.5 w-8 bg-primary"></span>
+          <svg
+            class="h-5 w-5 text-primary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="3"></circle>
+            <circle cx="12" cy="12" r="8" stroke-dasharray="4 4"></circle>
+          </svg>
+          <span class="h-0.5 w-8 bg-primary"></span>
+        </div>
+
+        <p class="mx-auto mb-8 max-w-xl text-sm text-white/80 sm:text-base">
+          Estoy abierta a oportunidades de prácticas pre-profesionales, proyectos colaborativos y
+          nuevos retos en el área de Ingeniería Industrial.
+        </p>
+        <div class="flex flex-col justify-center gap-4 sm:flex-row">
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
+          >
+            Contáctame
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+          </a>
+          <a
+            href="/about"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-slate-800"
+          >
             Conocer más
           </a>
         </div>

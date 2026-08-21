@@ -38,6 +38,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags || []))].slice(0, 8);
           <button
             class="tag-btn rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all duration-200"
             data-tag="all"
+            aria-pressed="true"
           >
             Todos
           </button>
@@ -45,6 +46,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags || []))].slice(0, 8);
             <button
               class="tag-btn rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-all duration-200 hover:bg-secondary/80"
               data-tag={tag.toLowerCase()}
+              aria-pressed="false"
             >
               #{tag}
             </button>
@@ -141,9 +143,11 @@ const allTags = [...new Set(posts.flatMap((p) => p.tags || []))].slice(0, 8);
         tagButtons.forEach((b) => {
           b.classList.remove("bg-primary", "text-primary-foreground");
           b.classList.add("bg-secondary", "text-secondary-foreground", "hover:bg-secondary/80");
+          b.setAttribute("aria-pressed", "false");
         });
         btn.classList.remove("bg-secondary", "text-secondary-foreground", "hover:bg-secondary/80");
         btn.classList.add("bg-primary", "text-primary-foreground");
+        btn.setAttribute("aria-pressed", "true");
 
         // Filter posts
         blogCards.forEach((card) => {

@@ -30,7 +30,7 @@ h5,
 h6 {
   line-height: 1.2;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 
 /* Links */
@@ -63,14 +63,6 @@ img:not([src]) {
 
 .aspect-square {
   aspect-ratio: 1 / 1;
-}
-
-/* Lists */
-ul,
-ol {
-  padding: 0;
-  margin: 0;
-  list-style: none;
 }
 
 /* Buttons */

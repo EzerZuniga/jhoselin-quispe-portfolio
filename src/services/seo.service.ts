@@ -3,7 +3,7 @@
  * Utilities for generating SEO-related content and structured data.
  */
 
-import { seoConfig } from "@seo/seo.config";
+import { seoConfig } from "@config/seo.config";
 
 export interface BreadcrumbItem {
   name: string;

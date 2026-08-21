@@ -1,5 +1,6 @@
 ---
 import type { BlogPost } from "@app-types/blog";
+import { siteConfig } from "@config/site.config";
 import { formatDate } from "@utils/formatDate";
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 }
 
 const { post }: Props = Astro.props;
+const postUrl = `${siteConfig.url}/blog/${post.slug}`;
 ---
 
 <article class="container-custom section">
@@ -139,7 +141,7 @@ const { post }: Props = Astro.props;
         </div>
         <div class="flex gap-2">
           <a
-            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://jhoselinquispe.dev/blog/${post.slug}`)}`}
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(postUrl)}`}
             target="_blank"
             rel="noopener noreferrer"
             class="p-3 rounded-lg bg-secondary text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
@@ -152,7 +154,7 @@ const { post }: Props = Astro.props;
             </svg>
           </a>
           <a
-            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://jhoselinquispe.dev/blog/${post.slug}`)}`}
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`}
             target="_blank"
             rel="noopener noreferrer"
             class="p-3 rounded-lg bg-secondary text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"

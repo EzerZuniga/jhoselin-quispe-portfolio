@@ -8,6 +8,11 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark" | "system";
 
 const STORAGE_KEY = "theme-preference";
+const THEMES: Theme[] = ["light", "dark", "system"];
+
+function isTheme(value: string | null): value is Theme {
+  return value !== null && THEMES.includes(value as Theme);
+}
 
 function getSystemTheme(): "light" | "dark" {
   if (typeof window === "undefined") return "light";
@@ -18,7 +23,8 @@ function getSystemTheme(): "light" | "dark" {
 
 function getStoredTheme(): Theme {
   if (typeof window === "undefined") return "system";
-  return (localStorage.getItem(STORAGE_KEY) as Theme) || "system";
+  const storedTheme = localStorage.getItem(STORAGE_KEY);
+  return isTheme(storedTheme) ? storedTheme : "system";
 }
 
 export default function ThemeToggle() {

@@ -1,5 +1,8 @@
 import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import type { Project } from "@app-types/project";
+
+type ProjectEntry = CollectionEntry<"projects">;
 
 /**
  * Returns portfolio projects from the Astro content collection.
@@ -9,9 +12,9 @@ export const fetchProjects = async (options?: {
   featured?: boolean;
   limit?: number;
 }): Promise<Project[]> => {
-  const entries = await getCollection("projects");
+  const entries = (await getCollection("projects")) as ProjectEntry[];
 
-  let projects = entries.map(({ slug, data }) => ({
+  let projects = entries.map(({ slug, data }: ProjectEntry) => ({
     slug,
     title: data.title,
     summary: data.summary,
@@ -25,14 +28,14 @@ export const fetchProjects = async (options?: {
   }));
 
   // Sort by date (newest first)
-  projects.sort((a, b) => {
+  projects.sort((a: Project, b: Project) => {
     if (!a.date || !b.date) return 0;
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
 
   // Filter by featured if specified
   if (options?.featured !== undefined) {
-    projects = projects.filter((p) => p.featured === options.featured);
+    projects = projects.filter((p: Project) => p.featured === options.featured);
   }
 
   // Limit results if specified
@@ -49,10 +52,10 @@ export const fetchProjects = async (options?: {
 export const fetchProjectBySlug = async (
   slug: string
 ): Promise<Project | null> => {
-  const entries = await getCollection(
+  const entries = (await getCollection(
     "projects",
-    ({ slug: entrySlug }) => entrySlug === slug
-  );
+    ({ slug: entrySlug }: ProjectEntry) => entrySlug === slug
+  )) as ProjectEntry[];
 
   if (entries.length === 0) {
     return null;
@@ -71,4 +74,18 @@ export const fetchProjectBySlug = async (
     demoUrl: data.demoUrl,
     featured: data.featured,
   };
+};
+
+/**
+ * Locates a full project content entry by slug for detail page rendering.
+ */
+export const fetchProjectEntryBySlug = async (
+  slug: string
+): Promise<ProjectEntry | null> => {
+  const entries = (await getCollection(
+    "projects",
+    ({ slug: entrySlug }: ProjectEntry) => entrySlug === slug
+  )) as ProjectEntry[];
+
+  return entries[0] ?? null;
 };

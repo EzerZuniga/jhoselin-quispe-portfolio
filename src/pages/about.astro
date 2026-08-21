@@ -1,63 +1,56 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
 
-// Habilidades con porcentajes
-const habilidadesTecnicas = [
-  { nombre: "Análisis de procesos", porcentaje: 90 },
-  { nombre: "Interpretación de datos", porcentaje: 85 },
-  { nombre: "Metodologías de mejora continua", porcentaje: 85 },
-  { nombre: "Herramientas digitales", porcentaje: 80 },
-  { nombre: "Control y optimización", porcentaje: 80 },
-  { nombre: "Elaboración de informes", porcentaje: 90 },
+const indicadores = [
+  { valor: "5to", etiqueta: "semestre" },
+  { valor: "4", etiqueta: "áreas de interés" },
+  { valor: "90%", etiqueta: "enfoque analítico" },
 ];
 
-const habilidadesBlandas = [
-  { nombre: "Pensamiento crítico", porcentaje: 95 },
-  { nombre: "Comunicación efectiva", porcentaje: 90 },
-  { nombre: "Trabajo en equipo", porcentaje: 90 },
-  { nombre: "Organización", porcentaje: 95 },
-  { nombre: "Aprendizaje autónomo", porcentaje: 90 },
-  { nombre: "Resolución de problemas", porcentaje: 85 },
-];
-
-// Formación académica
-const formacionAcademica = [
+const fortalezas = [
   {
-    periodo: "2023 - Actualidad",
-    titulo: "Ingeniería Industrial",
-    institucion: "Universidad Continental - Cusco",
+    titulo: "Mejora de procesos",
     descripcion:
-      "Quinto semestre. Formación en análisis, gestión, control y optimización de procesos industriales.",
-    estado: "En curso",
-  },
-];
-
-// Servicios/Áreas de expertise - estilo naisser.com
-const areasExpertise = [
-  {
-    titulo: "Mejora de Procesos",
-    descripcion: "Análisis y optimización de procesos industriales usando Lean y Six Sigma",
+      "Identifico cuellos de botella, reviso flujos de trabajo y propongo acciones de mejora medibles.",
     icono:
       "M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z",
   },
   {
-    titulo: "Análisis de Datos",
-    descripcion: "Interpretación y visualización de datos para toma de decisiones",
+    titulo: "Análisis de datos",
+    descripcion:
+      "Transformo información académica y operativa en conclusiones claras para decidir con evidencia.",
     icono:
-      "M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125",
+      "M3 3v18h18M7.5 15.75l3.75-3.75 3 3L20.25 9M7.5 7.5h.008v.008H7.5V7.5zm3.75 0h.008v.008h-.008V7.5zm3.75 0h.008v.008H15V7.5z",
   },
   {
-    titulo: "Industria 4.0",
-    descripcion: "Aplicación de tecnologías digitales en manufactura",
-    icono:
-      "M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819",
+    titulo: "Gestión de calidad",
+    descripcion:
+      "Aplico criterios de orden, trazabilidad y control para mejorar resultados de manera sostenible.",
+    icono: "M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
   },
   {
-    titulo: "Inteligencia Artificial",
-    descripcion: "Uso de IA y Machine Learning en soluciones industriales",
+    titulo: "Tecnología industrial",
+    descripcion:
+      "Exploro herramientas digitales, automatización e IA como apoyo para procesos más eficientes.",
     icono:
-      "M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5",
+      "M8.25 3v1.5M15.75 3v1.5M3 8.25h18M4.5 6.75A2.25 2.25 0 016.75 4.5h10.5a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25H6.75a2.25 2.25 0 01-2.25-2.25V6.75zM8.25 12h7.5M8.25 15h4.5",
   },
+];
+
+const habilidades = [
+  { nombre: "Análisis de procesos", nivel: 90 },
+  { nombre: "Interpretación de datos", nivel: 85 },
+  { nombre: "Mejora continua", nivel: 85 },
+  { nombre: "Elaboración de informes", nivel: 90 },
+  { nombre: "Comunicación efectiva", nivel: 90 },
+  { nombre: "Organización", nivel: 95 },
+];
+
+const metodologia = [
+  "Comprender el problema antes de proponer una solución.",
+  "Ordenar información y detectar patrones relevantes.",
+  "Plantear mejoras simples, medibles y sostenibles.",
+  "Comunicar resultados con claridad para facilitar decisiones.",
 ];
 ---
 
@@ -65,313 +58,261 @@ const areasExpertise = [
   title="Sobre mí"
   description="Conoce más sobre Jhoselin Quispe Luque, estudiante de Ingeniería Industrial en la Universidad Continental - Cusco, enfocada en mejora de procesos y análisis de datos."
 >
-  <!-- Hero Section - with background image like naisser.com -->
-  <section class="relative flex min-h-screen items-center justify-center overflow-hidden">
-    <!-- Background Image -->
-    <div class="absolute inset-0 h-full w-full">
-      <img
-        src="/images/profile/fondo hero.jpg"
-        alt=""
-        class="h-full w-full object-cover object-center"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <!-- Dark overlay -->
-      <div class="absolute inset-0 bg-black/30"></div>
+  <section class="relative overflow-hidden bg-white text-slate-950">
+    <div
+      class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-sky-50 to-white"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="absolute right-0 top-16 hidden h-56 w-56 border border-primary/15 bg-primary/[0.025] lg:block"
+      aria-hidden="true"
+    >
     </div>
 
-    <div class="container-custom relative z-10 py-16 text-center sm:py-20">
-      <!-- Profile Image - Circular -->
-      <div class="mb-6 sm:mb-8">
-        <div class="relative mx-auto h-32 w-32 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-56 lg:w-56">
-          <div class="absolute inset-0 rounded-full border-4 border-white/80 shadow-2xl"></div>
-          <img
-            src="/images/profile/foto 1.jpeg"
-            alt="Jhoselin Quispe Luque"
-            class="h-full w-full rounded-full object-cover object-top"
-            loading="eager"
-          />
+    <div class="container-custom relative py-12 sm:py-14 lg:py-16">
+      <div class="mx-auto mb-10 max-w-3xl text-center">
+        <h1
+          class="text-2xl font-extrabold uppercase tracking-wide text-slate-950 sm:text-3xl md:text-4xl"
+        >
+          Sobre mi perfil
+        </h1>
+        <div class="mt-4 flex items-center justify-center" aria-hidden="true">
+          <span class="h-0.5 w-10 bg-primary sm:w-12"></span>
+          <span class="h-4 w-4 rounded-full border-2 border-primary bg-white"></span>
+          <span class="-ml-1 h-4 w-4 rounded-full border-2 border-primary bg-white"></span>
+          <span class="h-0.5 w-10 bg-primary sm:w-12"></span>
         </div>
       </div>
 
-      <!-- Name -->
-      <h1
-        class="mb-3 px-4 text-xl font-bold text-white sm:mb-4 sm:text-2xl md:text-3xl lg:text-4xl"
-      >
-        <span class="text-white/95">Estudiante Ing. </span>
-        <span class="text-primary">JHOSELIN QUISPE LUQUE</span>
-      </h1>
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <div class="w-full max-w-2xl text-left">
+          <h1
+            class="max-w-2xl text-3xl font-extrabold tracking-normal text-slate-950 sm:text-4xl lg:text-5xl"
+          >
+            Ingeniería Industrial con enfoque en procesos, datos y mejora continua.
+          </h1>
+          <p class="mt-5 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">
+            Soy Jhoselin Quispe Luque, estudiante de Ingeniería Industrial en la Universidad
+            Continental - Cusco. Me interesa convertir problemas operativos en oportunidades de
+            mejora usando análisis, criterio técnico y herramientas digitales.
+          </p>
 
-      <!-- Description -->
-      <p
-        class="mx-auto mb-6 max-w-xl px-6 text-xs leading-relaxed text-white/85 sm:mb-8 sm:px-4 sm:text-sm md:text-base lg:max-w-2xl"
-      >
-        Soy estudiante de Ingeniería Industrial en la Universidad Continental - Cusco, actualmente
-        en el 5to semestre. Me apasiona el análisis de procesos, la mejora continua y el uso de la
-        tecnología para optimizar la toma de decisiones. En esta web quiero compartir mis proyectos
-        y experiencias académicas contigo.
-      </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="/projects"
+              class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-bold text-white shadow-[0_14px_32px_rgba(33,150,243,0.30)] transition hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              Ver proyectos
+              <svg
+                class="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"
+                ></path>
+              </svg>
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-[0_12px_28px_rgba(15,23,42,0.10)] transition hover:-translate-y-0.5 hover:border-primary/45 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              Contactar
+            </a>
+          </div>
 
-      <!-- CTA Button -->
-      <a
-        href="#profile"
-        class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-white shadow-lg shadow-primary/30 transition-all duration-200 hover:bg-primary/90 sm:px-8 sm:py-3 sm:text-base"
-      >
-        Ver más
-        <svg
-          class="h-4 w-4 sm:h-5 sm:w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"
-          ></path>
-        </svg>
-      </a>
-    </div>
-  </section>
+          <div class="mt-8 grid max-w-xl grid-cols-3 gap-3">
+            {
+              indicadores.map((item) => (
+                <div class="rounded-md border border-slate-200 bg-white px-3 py-4 text-center shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
+                  <p class="text-2xl font-extrabold leading-none text-primary">{item.valor}</p>
+                  <p class="mt-2 text-[0.68rem] font-bold uppercase leading-4 tracking-wide text-slate-600">
+                    {item.etiqueta}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
 
-  <!-- Profile Section - naisser.com style (two columns) -->
-  <section id="profile" class="section bg-white dark:bg-background">
-    <div class="container-custom">
-      <div class="mx-auto max-w-6xl">
-        <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <!-- Image side -->
-          <div class="relative">
+        <div class="relative mx-auto w-full max-w-[420px] lg:mr-0">
+          <div
+            class="absolute -bottom-4 -right-4 hidden h-full w-full rounded-lg border border-primary/30 sm:block"
+            aria-hidden="true"
+          >
+          </div>
+          <div
+            class="relative overflow-hidden rounded-lg border border-slate-200 bg-white p-3 shadow-[0_24px_62px_rgba(15,23,42,0.16)]"
+          >
             <img
               src="/images/profile/foto 2.jpeg"
               alt="Jhoselin Quispe Luque"
-              class="mx-auto w-full max-w-sm rounded-xl object-cover shadow-lg sm:max-w-md lg:mx-0"
-              loading="lazy"
+              class="h-[420px] w-full rounded-md object-cover object-[50%_38%] sm:h-[500px] lg:h-[540px]"
+              loading="eager"
+              fetchpriority="high"
             />
-          </div>
-
-          <!-- Text content -->
-          <div class="space-y-3 sm:space-y-4">
-            <h2
-              class="text-lg font-bold uppercase tracking-wide text-primary sm:text-xl md:text-2xl lg:text-3xl"
+            <div
+              class="absolute bottom-5 left-5 right-5 rounded-md border border-slate-200 bg-white/95 p-4 text-left shadow-[0_16px_34px_rgba(15,23,42,0.16)] backdrop-blur"
             >
-              JHOSELIN QUISPE LUQUE
-            </h2>
-
-            <p class="text-sm font-medium text-muted-foreground sm:text-base">
-              Estudiante de Ingeniería Industrial · 5to Semestre
-            </p>
-
-            <div class="space-y-2 sm:space-y-3">
-              <p
-                class="text-xs italic leading-relaxed text-muted-foreground sm:text-sm md:text-base"
-              >
-                Estudio Ingeniería Industrial en la Universidad Continental - Cusco. Me caracterizo
-                por un enfoque reflexivo y analítico, buscando siempre comprender el "por qué"
-                detrás de cada problema antes de plantear soluciones.
+              <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
+                Universidad Continental
               </p>
-
-              <p class="text-xs leading-relaxed text-muted-foreground sm:text-sm md:text-base">
-                Me apasiona la mejora de procesos, el análisis de datos y la aplicación de
-                tecnologías emergentes como la Inteligencia Artificial en contextos industriales.
-                Considero el aprendizaje constante como un pilar fundamental de mi desarrollo.
-              </p>
-
-              <p class="text-xs leading-relaxed text-muted-foreground sm:text-sm md:text-base">
-                He participado en diversos proyectos académicos y eventos relacionados con
-                metodologías de calidad, gestión de operaciones y optimización. Mi objetivo es
-                aplicar herramientas de ingeniería para resolver problemas reales en organizaciones.
-              </p>
-            </div>
-
-            <!-- CTA Buttons -->
-            <div class="flex flex-wrap gap-2 pt-2 sm:gap-3 sm:pt-4">
-              <a
-                href="/projects"
-                class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-white transition-all duration-200 hover:bg-primary/90 sm:px-6 sm:py-2.5 sm:text-sm"
-                >Ver Proyectos</a
-              >
-              <a
-                href="/events"
-                class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-white transition-all duration-200 hover:bg-primary/90 sm:px-6 sm:py-2.5 sm:text-sm"
-                >Ver Eventos</a
-              >
-              <a
-                href="/contact"
-                class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-xs font-medium text-white transition-all duration-200 hover:bg-primary/90 sm:px-6 sm:py-2.5 sm:text-sm"
-                >Contactar</a
-              >
+              <p class="mt-1 text-base font-bold text-slate-950">Estudiante de 5to semestre</p>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Services/Areas Section - naisser.com style cards -->
-  <section class="section bg-secondary/30">
-    <div class="container-custom">
-      <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-        {
-          areasExpertise.map((area) => (
-            <article class="service-card">
-              <div class="service-card-icon">
-                <svg
-                  class="h-full w-full"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d={area.icono} />
-                </svg>
-              </div>
-              <h3 class="service-card-title">{area.titulo}</h3>
-              <p class="service-card-description">{area.descripcion}</p>
-            </article>
-          ))
-        }
+    <section class="bg-secondary/40 py-14 md:py-18 lg:py-20">
+      <div class="container-custom">
+        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div>
+            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+              Perfil profesional
+            </p>
+            <h2 class="text-2xl font-extrabold text-foreground sm:text-3xl">
+              Una forma de trabajar orientada a claridad, orden y resultados.
+            </h2>
+            <div class="mt-6 space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
+              <p>
+                Me caracterizo por un enfoque reflexivo y analítico: antes de resolver, busco
+                entender causas, restricciones y objetivos. Ese proceso me ayuda a proponer mejoras
+                con sentido práctico, no solo soluciones teóricas.
+              </p>
+              <p>
+                Mi interés está en la mejora continua, el análisis de datos y la aplicación
+                responsable de tecnología en contextos industriales y académicos.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            {
+              fortalezas.map((item) => (
+                <article class="group rounded-lg border border-border bg-card p-6 shadow-[0_16px_40px_rgba(15,23,42,0.10)] transition duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_22px_52px_rgba(15,23,42,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.30)]">
+                  <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-md bg-primary text-white shadow-[0_12px_26px_rgba(33,150,243,0.35)]">
+                    <svg
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d={item.icono} />
+                    </svg>
+                  </div>
+                  <h3 class="text-base font-bold text-foreground">{item.titulo}</h3>
+                  <p class="mt-3 text-sm leading-6 text-muted-foreground">{item.descripcion}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Education Section -->
-  <section class="section bg-background">
-    <div class="container-custom">
-      <div class="mx-auto max-w-4xl">
-        <div class="mb-8 text-center">
-          <h2 class="section-title">
-            <span class="text-foreground">Formación </span>
-            <span class="text-primary">Académica</span>
+    <section class="bg-background py-16 md:py-20 lg:py-24">
+      <div class="container-custom">
+        <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
+          <article
+            class="rounded-lg border border-border bg-card p-6 shadow-[0_20px_52px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_52px_rgba(0,0,0,0.34)] sm:p-8"
+          >
+            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">Formación</p>
+            <h2 class="text-2xl font-extrabold text-foreground">Ingeniería Industrial</h2>
+            <p class="mt-2 text-sm font-semibold text-primary">Universidad Continental - Cusco</p>
+            <div class="mt-6 border-l-2 border-primary/35 pl-6">
+              <span
+                class="inline-flex rounded-md bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary"
+              >
+                2023 - Actualidad
+              </span>
+              <p class="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
+                Actualmente curso el quinto semestre, fortaleciendo conocimientos en gestión de
+                operaciones, control de calidad, análisis de procesos y optimización.
+              </p>
+            </div>
+          </article>
+
+          <article
+            class="rounded-lg border border-primary/20 bg-card p-6 shadow-[0_20px_52px_rgba(15,23,42,0.12)] dark:shadow-[0_20px_52px_rgba(0,0,0,0.34)] sm:p-8"
+          >
+            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+              Método de trabajo
+            </p>
+            <h2 class="text-2xl font-extrabold text-foreground">Cómo abordo un problema</h2>
+            <ol class="mt-7 space-y-4">
+              {
+                metodologia.map((paso, index) => (
+                  <li class="flex gap-4">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-extrabold text-white">
+                      {index + 1}
+                    </span>
+                    <span class="pt-1 text-sm leading-6 text-muted-foreground">{paso}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-secondary/40 py-16 md:py-20 lg:py-24">
+      <div class="container-custom">
+        <div class="mx-auto mb-10 max-w-3xl text-center">
+          <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">Habilidades</p>
+          <h2 class="text-2xl font-extrabold text-foreground sm:text-3xl">
+            Capacidades que conectan análisis técnico y comunicación clara.
           </h2>
         </div>
 
-        <div class="mx-auto max-w-2xl">
+        <div class="grid gap-4 md:grid-cols-2">
           {
-            formacionAcademica.map((item) => (
-              <div class="timeline-item">
-                <div class="mb-2 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <span class="badge-primary text-xs">{item.periodo}</span>
-                  <span class="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700 dark:bg-green-900/30 dark:text-green-400">
-                    {item.estado}
-                  </span>
+            habilidades.map((skill) => (
+              <div class="rounded-lg border border-border bg-card p-5 shadow-[0_14px_34px_rgba(15,23,42,0.10)] dark:shadow-[0_14px_34px_rgba(0,0,0,0.28)]">
+                <div class="mb-3 flex items-center justify-between gap-4">
+                  <span class="text-sm font-bold text-foreground">{skill.nombre}</span>
+                  <span class="text-sm font-extrabold text-primary">{skill.nivel}%</span>
                 </div>
-                <h3 class="mb-1 text-lg font-bold text-foreground">{item.titulo}</h3>
-                <p class="mb-2 text-sm font-medium text-primary">{item.institucion}</p>
-                <p class="text-sm leading-relaxed text-muted-foreground">{item.descripcion}</p>
+                <div class="h-2 overflow-hidden rounded-sm bg-secondary">
+                  <div
+                    class="h-full rounded-sm bg-primary shadow-[0_0_18px_rgba(33,150,243,0.5)]"
+                    style={`width: ${skill.nivel}%`}
+                  />
+                </div>
               </div>
             ))
           }
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Skills Section -->
-  <section class="section bg-secondary/30">
-    <div class="container-custom">
-      <div class="mx-auto max-w-5xl">
-        <div class="mb-8 text-center">
-          <h2 class="section-title">
-            <span class="text-foreground">Mis </span>
-            <span class="text-primary">Habilidades</span>
-          </h2>
-        </div>
-
-        <div class="grid gap-8 md:grid-cols-2">
-          <!-- Technical Skills -->
-          <div class="card-professional">
-            <h3 class="mb-5 flex items-center gap-2 text-lg font-bold text-foreground">
-              <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
-                <svg
-                  class="h-5 w-5 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  ></path>
-                </svg>
-              </div>
-              Habilidades Técnicas
-            </h3>
-            <div class="space-y-5">
-              {
-                habilidadesTecnicas.map((skill) => (
-                  <div>
-                    <div class="mb-2 flex justify-between">
-                      <span class="text-sm font-medium text-foreground">{skill.nombre}</span>
-                      <span class="text-sm font-semibold text-primary">{skill.porcentaje}%</span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill" style={`width: ${skill.porcentaje}%`} />
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- Soft Skills -->
-          <div class="card-professional">
-            <h3 class="mb-5 flex items-center gap-2 text-lg font-bold text-foreground">
-              <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
-                <svg
-                  class="h-5 w-5 text-primary"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                  ></path>
-                </svg>
-              </div>
-              Habilidades Blandas
-            </h3>
-            <div class="space-y-5">
-              {
-                habilidadesBlandas.map((skill) => (
-                  <div>
-                    <div class="mb-2 flex justify-between">
-                      <span class="text-sm font-medium text-foreground">{skill.nombre}</span>
-                      <span class="text-sm font-semibold text-primary">{skill.porcentaje}%</span>
-                    </div>
-                    <div class="skill-bar">
-                      <div class="skill-bar-fill" style={`width: ${skill.porcentaje}%`} />
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-        </div>
+    <section class="relative overflow-hidden bg-white py-16 text-slate-950 md:py-20">
+      <div
+        class="absolute inset-0 bg-[linear-gradient(135deg,rgba(33,150,243,0.12),transparent_46%)]"
+        aria-hidden="true"
+      >
       </div>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="section tech-pattern-bg text-white">
-    <div class="hero-lines"></div>
-    <div class="container-custom relative z-10">
-      <div class="mx-auto max-w-3xl text-center">
-        <h2 class="mb-4 text-xl font-bold sm:text-2xl md:text-3xl">
-          <span class="text-white">¿Quieres saber más sobre </span>
-          <span class="text-primary">mis proyectos?</span>
-        </h2>
-        <p class="mx-auto mb-6 max-w-xl text-sm text-white/80 sm:text-base">
-          Explora mis trabajos académicos y proyectos de mejora continua desarrollados durante mi
-          formación.
-        </p>
-        <div class="flex flex-col justify-center gap-4 sm:flex-row">
-          <a href="/projects" class="btn-primary">
-            Ver Proyectos
+      <div class="container-custom relative">
+        <div class="grid items-center gap-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
+              Siguiente paso
+            </p>
+            <h2 class="max-w-2xl text-2xl font-extrabold sm:text-3xl">
+              Revisa los proyectos donde aplico mejora continua, análisis y criterio industrial.
+            </h2>
+          </div>
+          <a
+            href="/projects"
+            class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-extrabold text-white shadow-[0_18px_42px_rgba(33,150,243,0.30)] transition hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            Ir a proyectos
             <svg
-              class="h-5 w-5"
+              class="h-4 w-4"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -381,14 +322,8 @@ const areasExpertise = [
               ></path>
             </svg>
           </a>
-          <a
-            href="/contact"
-            class="inline-flex items-center justify-center gap-2 rounded-full border-2 border-white px-5 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-white hover:text-gray-900 sm:px-6 sm:py-2.5"
-          >
-            Contactar
-          </a>
         </div>
       </div>
-    </div>
+    </section>
   </section>
 </PageLayout>

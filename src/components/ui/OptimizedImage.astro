@@ -31,7 +31,10 @@ const aspectClasses = {
 };
 ---
 
-<div class={`relative overflow-hidden ${aspectRatio !== 'none' ? aspectClasses[aspectRatio] : ''} ${className}`}>
+<div
+  class={`relative overflow-hidden ${aspectRatio !== 'none' ? aspectClasses[aspectRatio] : ''} ${className}`}
+  data-image-frame
+>
   <!-- Loading skeleton -->
   <div
     class="absolute inset-0 bg-gradient-to-br from-muted/50 to-muted animate-pulse"
@@ -54,8 +57,8 @@ const aspectClasses = {
     decoding="async"
     width={width}
     height={height}
-    onload="this.dataset.loaded = 'true'; this.previousElementSibling?.previousElementSibling?.remove()"
-    onerror="this.style.opacity='0.3'; this.dataset.loaded = 'true'; this.previousElementSibling?.previousElementSibling?.remove()"
+    onload="this.dataset.loaded='true'; this.closest('[data-image-frame]')?.querySelector('[data-skeleton]')?.remove()"
+    onerror="this.style.opacity='0.3'; this.dataset.loaded='true'; this.closest('[data-image-frame]')?.querySelector('[data-skeleton]')?.remove()"
   />
 </div>
 
@@ -73,9 +76,9 @@ const aspectClasses = {
     animation: shimmer 2s infinite linear;
     background: linear-gradient(
       to right,
-      hsl(var(--muted)) 0%,
-      hsl(var(--muted) / 0.5) 50%,
-      hsl(var(--muted)) 100%
+      rgb(var(--color-muted) / 0.18) 0%,
+      rgb(var(--color-muted) / 0.08) 50%,
+      rgb(var(--color-muted) / 0.18) 100%
     );
     background-size: 1000px 100%;
   }

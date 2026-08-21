@@ -8,7 +8,9 @@ interface Props {
 const { hero }: Props = Astro.props;
 ---
 
-<section class="relative flex min-h-screen items-center justify-center overflow-hidden">
+<section
+  class="hero-network relative flex min-h-screen items-center justify-center overflow-hidden"
+>
   <!-- Background Image -->
   <div class="absolute inset-0 h-full w-full">
     <img
@@ -21,6 +23,12 @@ const { hero }: Props = Astro.props;
     <!-- Dark overlay for better text readability -->
     <div class="absolute inset-0 bg-black/50"></div>
   </div>
+
+  <!-- Interactive network background -->
+  <canvas
+    id="hero-network-canvas"
+    class="pointer-events-none absolute inset-0 z-[1] h-full w-full"
+    aria-hidden="true"></canvas>
 
   <!-- Content -->
   <div class="relative z-10 mx-auto w-full max-w-3xl px-4 py-12 text-center sm:px-6">
@@ -65,3 +73,339 @@ const { hero }: Props = Astro.props;
     </a>
   </div>
 </section>
+
+<script>
+  const canvas = document.getElementById("hero-network-canvas") as HTMLCanvasElement | null;
+  const section = canvas?.closest(".hero-network") as HTMLElement | null;
+  const context = canvas?.getContext("2d", { alpha: true });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (canvas && section && context) {
+    const config = {
+      desktopParticles: 118,
+      mobileParticles: 64,
+      desktopConnectionDistance: 126,
+      mobileConnectionDistance: 92,
+      pointerRadius: 175,
+      pointerForce: 6.2,
+      driftSpeed: 1.08,
+      orbitSpeed: 0.034,
+      returnForce: 0.085,
+      particleOpacity: 0.7,
+      lineOpacity: 0.32,
+      edgePadding: 80,
+    };
+
+    type NetworkZone = {
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+    };
+
+    type Particle = {
+      x: number;
+      y: number;
+      targetX: number;
+      targetY: number;
+      pushX: number;
+      pushY: number;
+      homeX: number;
+      homeY: number;
+      vx: number;
+      vy: number;
+      orbitRadius: number;
+      orbitAngle: number;
+      orbitSpeed: number;
+      radius: number;
+    };
+
+    const pointer = {
+      x: 0,
+      y: 0,
+      active: false,
+      radius: config.pointerRadius,
+    };
+
+    let particles: Particle[] = [];
+    let zones: NetworkZone[] = [];
+    let width = 0;
+    let height = 0;
+    let connectionDistance = config.desktopConnectionDistance;
+    let animationFrame = 0;
+    let lastTimestamp = 0;
+    const listeners = new AbortController();
+
+    const getZones = () => {
+      const mobile = window.innerWidth < 640;
+      const columns = mobile ? 8 : Math.max(12, Math.min(16, Math.round(width / 96)));
+      const rows = mobile ? 8 : Math.max(7, Math.min(10, Math.round(height / 92)));
+      const marginX = mobile ? 18 : 32;
+      const marginY = mobile ? 24 : 44;
+      const cellWidth = (width - marginX * 2) / columns;
+      const cellHeight = (height - marginY * 2) / rows;
+      const generatedZones: NetworkZone[] = [];
+
+      for (let row = 0; row < rows; row += 1) {
+        for (let column = 0; column < columns; column += 1) {
+          generatedZones.push({
+            x: marginX + cellWidth * (column + 0.5),
+            y: marginY + cellHeight * (row + 0.5),
+            width: cellWidth,
+            height: cellHeight,
+          });
+        }
+      }
+
+      return generatedZones;
+    };
+
+    const getRandomPointInZone = (zone: NetworkZone) => {
+      const x = zone.x + (Math.random() - 0.5) * zone.width * 0.86;
+      const y = zone.y + (Math.random() - 0.5) * zone.height * 0.86;
+
+      return {
+        x: Math.max(8, Math.min(width - 8, x)),
+        y: Math.max(8, Math.min(height - 8, y)),
+      };
+    };
+
+    const shuffleZones = (sourceZones: NetworkZone[]) => {
+      const shuffledZones = [...sourceZones];
+
+      for (let index = shuffledZones.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [shuffledZones[index], shuffledZones[randomIndex]] = [
+          shuffledZones[randomIndex],
+          shuffledZones[index],
+        ];
+      }
+
+      return shuffledZones;
+    };
+
+    const resizeCanvas = () => {
+      const rect = section.getBoundingClientRect();
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+      width = Math.max(1, Math.round(rect.width));
+      height = Math.max(1, Math.round(rect.height));
+      connectionDistance =
+        window.innerWidth < 640
+          ? config.mobileConnectionDistance
+          : config.desktopConnectionDistance;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      zones = getZones();
+      const maxParticleCount =
+        window.innerWidth < 640 ? config.mobileParticles : config.desktopParticles;
+      const particleCount = Math.min(maxParticleCount, zones.length);
+      const selectedZones = shuffleZones(zones).slice(0, particleCount);
+
+      particles = Array.from({ length: particleCount }, (_, index) => {
+        const point = getRandomPointInZone(selectedZones[index]);
+        const direction = Math.random() * Math.PI * 2;
+        const speed = config.driftSpeed * (0.65 + Math.random() * 0.7);
+
+        return {
+          x: point.x,
+          y: point.y,
+          targetX: point.x,
+          targetY: point.y,
+          pushX: 0,
+          pushY: 0,
+          homeX: point.x,
+          homeY: point.y,
+          vx: Math.cos(direction) * speed,
+          vy: Math.sin(direction) * speed,
+          orbitRadius: 14 + Math.random() * 30,
+          orbitAngle: Math.random() * Math.PI * 2,
+          orbitSpeed: config.orbitSpeed * (index % 2 === 0 ? 1 : -1) * (0.85 + Math.random() * 0.9),
+          radius: Math.random() * 1.9 + 1.4,
+        };
+      });
+      zones = selectedZones;
+    };
+
+    const recycleParticle = (particle: Particle) => {
+      const padding = config.edgePadding;
+      const outsideLeft = particle.homeX < -padding;
+      const outsideRight = particle.homeX > width + padding;
+      const outsideTop = particle.homeY < -padding;
+      const outsideBottom = particle.homeY > height + padding;
+
+      if (!outsideLeft && !outsideRight && !outsideTop && !outsideBottom) return;
+
+      const enterFromHorizontalEdge = Math.random() > 0.5;
+      const speed = config.driftSpeed * (0.7 + Math.random() * 0.8);
+
+      if (enterFromHorizontalEdge) {
+        const fromLeft = particle.vx >= 0 ? true : Math.random() > 0.5;
+        particle.homeX = fromLeft ? -padding : width + padding;
+        particle.homeY = Math.random() * height;
+        particle.vx = (fromLeft ? 1 : -1) * speed;
+        particle.vy = (Math.random() - 0.5) * speed;
+      } else {
+        const fromTop = particle.vy >= 0 ? true : Math.random() > 0.5;
+        particle.homeX = Math.random() * width;
+        particle.homeY = fromTop ? -padding : height + padding;
+        particle.vx = (Math.random() - 0.5) * speed;
+        particle.vy = (fromTop ? 1 : -1) * speed;
+      }
+
+      particle.x = particle.homeX;
+      particle.y = particle.homeY;
+      particle.pushX = 0;
+      particle.pushY = 0;
+    };
+
+    const updatePointer = (clientX: number, clientY: number) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = clientX - rect.left;
+      pointer.y = clientY - rect.top;
+      pointer.active = true;
+    };
+
+    const drawNetwork = (delta = 1) => {
+      context.clearRect(0, 0, width, height);
+
+      for (const particle of particles) {
+        if (!reduceMotion.matches) {
+          particle.homeX += particle.vx * delta;
+          particle.homeY += particle.vy * delta;
+          particle.orbitAngle += particle.orbitSpeed * delta;
+          recycleParticle(particle);
+        }
+
+        particle.targetX = particle.homeX + Math.cos(particle.orbitAngle) * particle.orbitRadius;
+        particle.targetY = particle.homeY + Math.sin(particle.orbitAngle) * particle.orbitRadius;
+
+        if (pointer.active) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distance = Math.hypot(dx, dy);
+
+          if (distance > 0 && distance < pointer.radius) {
+            const force = (1 - distance / pointer.radius) * config.pointerForce;
+            particle.pushX += (dx / distance) * force;
+            particle.pushY += (dy / distance) * force;
+          }
+        }
+
+        particle.pushX *= Math.max(0, 1 - 0.08 * delta);
+        particle.pushY *= Math.max(0, 1 - 0.08 * delta);
+        particle.x += (particle.targetX + particle.pushX - particle.x) * config.returnForce * delta;
+        particle.y += (particle.targetY + particle.pushY - particle.y) * config.returnForce * delta;
+      }
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const current = particles[i];
+
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const next = particles[j];
+
+          const distance = Math.hypot(current.x - next.x, current.y - next.y);
+
+          if (distance < connectionDistance) {
+            const opacity = (1 - distance / connectionDistance) * config.lineOpacity;
+            context.beginPath();
+            context.moveTo(current.x, current.y);
+            context.lineTo(next.x, next.y);
+            context.strokeStyle = `rgba(226, 239, 255, ${opacity})`;
+            context.lineWidth = 0.95;
+            context.stroke();
+          }
+        }
+      }
+
+      for (const particle of particles) {
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(235, 245, 255, ${config.particleOpacity})`;
+        context.fill();
+      }
+    };
+
+    const animate = (timestamp: number) => {
+      const delta = lastTimestamp ? Math.min((timestamp - lastTimestamp) / 16.67, 2) : 1;
+      lastTimestamp = timestamp;
+      drawNetwork(delta);
+
+      if (!reduceMotion.matches && document.visibilityState === "visible") {
+        animationFrame = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const start = () => {
+      window.cancelAnimationFrame(animationFrame);
+      lastTimestamp = 0;
+      drawNetwork();
+
+      if (!reduceMotion.matches) {
+        animationFrame = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const restartWhenVisible = () => {
+      if (document.visibilityState === "visible") {
+        start();
+      } else {
+        window.cancelAnimationFrame(animationFrame);
+      }
+    };
+
+    resizeCanvas();
+    start();
+
+    window.addEventListener(
+      "resize",
+      () => {
+        resizeCanvas();
+        start();
+      },
+      { signal: listeners.signal }
+    );
+
+    section.addEventListener(
+      "pointermove",
+      (event) => updatePointer(event.clientX, event.clientY),
+      {
+        passive: true,
+        signal: listeners.signal,
+      }
+    );
+
+    section.addEventListener(
+      "pointerleave",
+      () => {
+        pointer.active = false;
+      },
+      { signal: listeners.signal }
+    );
+
+    section.addEventListener(
+      "touchmove",
+      (event) => {
+        const touch = event.touches[0];
+        if (touch) updatePointer(touch.clientX, touch.clientY);
+      },
+      { passive: true, signal: listeners.signal }
+    );
+
+    document.addEventListener("visibilitychange", restartWhenVisible, { signal: listeners.signal });
+    reduceMotion.addEventListener("change", start, { signal: listeners.signal });
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        window.cancelAnimationFrame(animationFrame);
+        listeners.abort();
+      },
+      { once: true }
+    );
+  }
+</script>

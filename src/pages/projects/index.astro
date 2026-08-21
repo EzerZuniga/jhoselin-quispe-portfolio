@@ -36,6 +36,7 @@ const allTechnologies = [...new Set(projects.flatMap((p) => p.technologies))].sl
           <button
             class="filter-btn rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-200"
             data-filter="all"
+            aria-pressed="true"
           >
             Todos
           </button>
@@ -43,6 +44,7 @@ const allTechnologies = [...new Set(projects.flatMap((p) => p.technologies))].sl
             <button
               class="filter-btn rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors duration-200 hover:bg-secondary/80"
               data-filter={tech.toLowerCase()}
+              aria-pressed="false"
             >
               {tech}
             </button>
@@ -96,9 +98,11 @@ const allTechnologies = [...new Set(projects.flatMap((p) => p.technologies))].sl
         filterButtons.forEach((b) => {
           b.classList.remove("bg-primary", "text-primary-foreground");
           b.classList.add("bg-secondary", "text-secondary-foreground", "hover:bg-secondary/80");
+          b.setAttribute("aria-pressed", "false");
         });
         btn.classList.remove("bg-secondary", "text-secondary-foreground", "hover:bg-secondary/80");
         btn.classList.add("bg-primary", "text-primary-foreground");
+        btn.setAttribute("aria-pressed", "true");
 
         // Filter projects
         projectCards.forEach((card) => {

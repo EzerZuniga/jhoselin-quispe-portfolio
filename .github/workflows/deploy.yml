@@ -24,8 +24,7 @@ jobs:
         run: npm ci
 
       - name: Ejecutar tests
-        run: npm test
-        continue-on-error: true
+        run: npm run test:run
 
       - name: Construir proyecto
         run: npm run build

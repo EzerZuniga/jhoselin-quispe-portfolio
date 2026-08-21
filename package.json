@@ -11,10 +11,12 @@
     "build": "astro build",
     "preview": "astro preview",
     "lint": "eslint .",
+    "check": "astro check",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
+    "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "generate:favicons": "node generate-favicons-png.js"
+    "generate:favicons": "node scripts/generate-favicons.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.0.0",

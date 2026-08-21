@@ -1,6 +1,11 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
-import { BlogPost, fetchBlogPostBySlug, fetchBlogPosts } from "@modules/blog";
+import {
+  BlogPost,
+  fetchBlogPostBySlug,
+  fetchBlogPostEntryBySlug,
+  fetchBlogPosts,
+} from "@modules/blog";
 import type { GetStaticPaths } from "astro";
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -18,10 +23,13 @@ if (!slug) {
 }
 
 const post = await fetchBlogPostBySlug(String(slug));
+const postEntry = await fetchBlogPostEntryBySlug(String(slug));
 
-if (!post) {
+if (!post || !postEntry) {
   return Astro.redirect("/404");
 }
+
+const { Content } = await postEntry.render();
 
 // Get related posts (same tags)
 const allPosts = await fetchBlogPosts();
@@ -37,7 +45,9 @@ const relatedPosts = allPosts
   type="article"
   publishedAt={post.date.toISOString()}
 >
-  <BlogPost post={post} />
+  <BlogPost post={post}>
+    <Content />
+  </BlogPost>
 
   <!-- Related Posts -->
   {
