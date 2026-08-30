@@ -408,6 +408,17 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
     border-color: var(--color-border);
   }
 
+  :global(.theme-toggle) {
+    color: var(--color-muted-foreground);
+    background: transparent;
+  }
+
+  :global(.theme-toggle:hover),
+  :global(.theme-toggle:focus-visible) {
+    color: var(--color-primary);
+    background: transparent;
+  }
+
   .mobile-menu-trigger {
     background: transparent;
     color: rgb(15 23 42);
@@ -530,6 +541,17 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
     border-color: rgba(255, 255, 255, 0.3) !important;
   }
 
+  #site-header.navbar-transparent :global(.theme-toggle) {
+    color: rgba(255, 255, 255, 0.8);
+    background: transparent;
+  }
+
+  #site-header.navbar-transparent :global(.theme-toggle:hover),
+  #site-header.navbar-transparent :global(.theme-toggle:focus-visible) {
+    color: #3b82f6;
+    background: transparent;
+  }
+
   /* Scrolled navbar styles */
   .navbar-scrolled .navbar-text {
     color: var(--color-foreground);
@@ -549,6 +571,31 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
 
   .navbar-scrolled .navbar-icon-border {
     border-color: var(--color-border);
+  }
+
+  .navbar-scrolled :global(.theme-toggle) {
+    color: var(--color-muted-foreground);
+    background: transparent;
+  }
+
+  .dark .navbar-scrolled .navbar-icon {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .dark .navbar-scrolled .navbar-icon-border {
+    border-color: rgba(255, 255, 255, 0.88);
+  }
+
+  .dark .navbar-scrolled :global(.theme-toggle) {
+    color: rgba(255, 255, 255, 0.88);
+    background: transparent;
+  }
+
+  .dark .navbar-scrolled .navbar-icon:hover,
+  .dark .navbar-scrolled :global(.theme-toggle:hover),
+  .dark .navbar-scrolled :global(.theme-toggle:focus-visible) {
+    color: #3b82f6;
+    border-color: #3b82f6;
   }
 </style>
 
