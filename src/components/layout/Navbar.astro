@@ -1,5 +1,4 @@
 ---
-import { ThemeToggle } from "@components/theme";
 import { mainNavigation } from "@config/navigation.config";
 import { publicSocialLinks } from "@config/social.config";
 
@@ -112,7 +111,6 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
         </svg>
       </a>
 
-      <ThemeToggle client:idle />
     </div>
 
     <!-- Mobile menu button -->
@@ -263,7 +261,6 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
             ></path>
           </svg>
         </a>
-        <ThemeToggle client:idle />
       </div>
       </nav>
     </aside>
@@ -371,12 +368,12 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
 
     if (isHomePage && scrollY < 50) {
       // Transparent state at top of home page
-      header.classList.remove("bg-white", "dark:bg-slate-900", "shadow-sm", "navbar-scrolled");
+      header.classList.remove("bg-white", "shadow-sm", "navbar-scrolled");
       header.classList.add("navbar-transparent");
       header.setAttribute("data-transparent", "true");
     } else {
       // Solid state when scrolled or on other pages
-      header.classList.add("bg-white", "dark:bg-slate-900", "shadow-sm", "navbar-scrolled");
+      header.classList.add("bg-white", "shadow-sm", "navbar-scrolled");
       header.classList.remove("navbar-transparent");
       header.setAttribute("data-transparent", "false");
     }
@@ -406,17 +403,6 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
 
   .navbar-icon-border {
     border-color: var(--color-border);
-  }
-
-  :global(.theme-toggle) {
-    color: var(--color-muted-foreground);
-    background: transparent;
-  }
-
-  :global(.theme-toggle:hover),
-  :global(.theme-toggle:focus-visible) {
-    color: var(--color-primary);
-    background: transparent;
   }
 
   .mobile-menu-trigger {
@@ -498,11 +484,6 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
     transform: translateX(0);
   }
 
-  .dark .mobile-menu-panel {
-    background: rgb(15 23 42 / 0.96);
-    box-shadow: -24px 0 70px rgba(0, 0, 0, 0.42);
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .mobile-menu-backdrop,
     .mobile-menu-panel,
@@ -541,17 +522,6 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
     border-color: rgba(255, 255, 255, 0.3) !important;
   }
 
-  #site-header.navbar-transparent :global(.theme-toggle) {
-    color: rgba(255, 255, 255, 0.8);
-    background: transparent;
-  }
-
-  #site-header.navbar-transparent :global(.theme-toggle:hover),
-  #site-header.navbar-transparent :global(.theme-toggle:focus-visible) {
-    color: #3b82f6;
-    background: transparent;
-  }
-
   /* Scrolled navbar styles */
   .navbar-scrolled .navbar-text {
     color: var(--color-foreground);
@@ -573,30 +543,6 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
     border-color: var(--color-border);
   }
 
-  .navbar-scrolled :global(.theme-toggle) {
-    color: var(--color-muted-foreground);
-    background: transparent;
-  }
-
-  .dark .navbar-scrolled .navbar-icon {
-    color: rgba(255, 255, 255, 0.88);
-  }
-
-  .dark .navbar-scrolled .navbar-icon-border {
-    border-color: rgba(255, 255, 255, 0.88);
-  }
-
-  .dark .navbar-scrolled :global(.theme-toggle) {
-    color: rgba(255, 255, 255, 0.88);
-    background: transparent;
-  }
-
-  .dark .navbar-scrolled .navbar-icon:hover,
-  .dark .navbar-scrolled :global(.theme-toggle:hover),
-  .dark .navbar-scrolled :global(.theme-toggle:focus-visible) {
-    color: #3b82f6;
-    border-color: #3b82f6;
-  }
 </style>
 
 <script>

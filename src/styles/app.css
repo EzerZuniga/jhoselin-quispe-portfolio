@@ -2,13 +2,8 @@
    Global App Styles
    ============================================ */
 
-/* Color scheme support */
 :root {
   color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 /* Typography */

@@ -29,11 +29,11 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 const variantStyles: Record<BadgeVariant, string> = {
   default: "bg-secondary text-secondary-foreground",
-  primary: "bg-primary/10 text-primary dark:bg-primary/20",
+  primary: "bg-primary/10 text-primary",
   secondary: "bg-secondary text-secondary-foreground",
-  success: "bg-success/10 text-success dark:bg-success/20",
-  warning: "bg-warning/10 text-warning dark:bg-warning/20",
-  error: "bg-error/10 text-error dark:bg-error/20",
+  success: "bg-success/10 text-success",
+  warning: "bg-warning/10 text-warning",
+  error: "bg-error/10 text-error",
   outline: "bg-transparent border border-border text-foreground",
 };
 

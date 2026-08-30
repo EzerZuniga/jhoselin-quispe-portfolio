@@ -47,7 +47,7 @@ const articleSchema =
 ---
 
 <!doctype html>
-<html lang="es" class="light">
+<html lang="es">
   <head>
     <!-- Essential Meta Tags -->
     <meta charset="utf-8" />
@@ -128,20 +128,6 @@ const articleSchema =
         <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
       )
     }
-
-    <!-- Theme initialization (prevent flash) -->
-    <script is:inline>
-      (function () {
-        const stored = localStorage.getItem("theme-preference");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const theme =
-          stored === "dark" || (stored === "system" && prefersDark) || (!stored && prefersDark)
-            ? "dark"
-            : "light";
-        document.documentElement.classList.remove("light", "dark");
-        document.documentElement.classList.add(theme);
-      })();
-    </script>
 
     <!-- Additional head content -->
     <slot name="head" />
