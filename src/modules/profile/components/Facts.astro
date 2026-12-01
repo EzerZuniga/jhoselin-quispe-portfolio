@@ -1,0 +1,37 @@
+---
+/**
+ * Dark stats band (naisser "facts"). Values should come from real data
+ * (content collections), never be hard-coded vanity numbers.
+ */
+import type { ProfileFact } from "@app-types/profile";
+import Icon from "@components/ui/Icon.astro";
+
+interface Props {
+  facts: ProfileFact[];
+}
+
+const { facts }: Props = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-dark py-14 text-white md:py-16" aria-label="Cifras destacadas">
+  <img
+    src="/images/profile/fondo.avif"
+    alt=""
+    class="absolute inset-0 -z-20 h-full w-full object-cover opacity-20"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="bg-dots absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <ul class="container-custom grid grid-cols-2 gap-y-10 md:grid-cols-4">
+    {
+      facts.map((fact, index) => (
+        <li class="flex flex-col items-center text-center" data-reveal style={`--reveal-delay: ${index}`}>
+          <Icon name={fact.icon} class="h-8 w-8 text-primary" strokeWidth={1.5} />
+          <p class="mt-4 font-heading text-3xl font-semibold leading-none sm:text-4xl">{fact.value}</p>
+          <p class="mt-2 font-heading text-sm font-medium text-white/75">{fact.label}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

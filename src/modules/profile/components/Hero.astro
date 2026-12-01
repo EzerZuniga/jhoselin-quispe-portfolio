@@ -1,27 +1,32 @@
 ---
 import type { ProfileHero } from "@app-types/profile";
+import Icon from "@components/ui/Icon.astro";
 
 interface Props {
   hero: ProfileHero;
 }
 
 const { hero }: Props = Astro.props;
+
+// "Jhoselin Quispe Luque" -> "Jhoselin" + "Quispe Luque" (surnames highlighted)
+const [firstName, ...rest] = hero.name.split(" ");
+const lastNames = rest.join(" ");
 ---
 
 <section
-  class="hero-network relative flex min-h-screen items-center justify-center overflow-hidden"
+  class="hero-network relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-dark"
 >
-  <!-- Background Image -->
-  <div class="absolute inset-0 h-full w-full">
+  <!-- Background -->
+  <div class="absolute inset-0 -z-10">
     <img
       src="/images/profile/fondo.avif"
       alt=""
       class="h-full w-full object-cover object-center"
       loading="eager"
       fetchpriority="high"
+      decoding="async"
     />
-    <!-- Dark overlay for better text readability -->
-    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-dark-deep/75 via-dark-deep/60 to-dark-deep/85"></div>
   </div>
 
   <!-- Interactive network background -->
@@ -31,48 +36,73 @@ const { hero }: Props = Astro.props;
     aria-hidden="true"></canvas>
 
   <!-- Content -->
-  <div class="relative z-10 mx-auto w-full max-w-3xl px-4 py-12 text-center sm:px-6">
-    <!-- Profile Image -->
-    <div class="mb-5 sm:mb-6">
-      <div class="relative mx-auto h-36 w-36 sm:h-40 sm:w-40 md:h-44 md:w-44">
-        <div class="absolute inset-0 rounded-full border-4 border-white/70 shadow-xl"></div>
-        <img
-          src="/images/profile/foto 5.jpeg"
-          alt={hero.name}
-          class="h-full w-full rounded-full object-cover object-center"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
+  <div class="relative z-10 mx-auto w-full max-w-3xl px-4 pb-16 pt-[calc(var(--nav-height)+2rem)] text-center sm:px-6">
+    <div class="hero-enter mx-auto mb-7 h-36 w-36 rounded-full border-4 border-white/80 shadow-2xl sm:h-40 sm:w-40 md:h-44 md:w-44" style="--enter-delay: 0">
+      <img
+        src="/images/profile/foto 5.jpeg"
+        alt={`Fotografía de ${hero.name}`}
+        width="176"
+        height="176"
+        class="h-full w-full rounded-full object-cover object-center"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
 
-    <!-- Name -->
-    <h1 class="mb-3 text-lg font-bold text-white sm:mb-4 sm:text-xl md:text-2xl">
-      <span class="text-white/90">Estudiante Ing. </span>
-      <span class="text-primary">{hero.name.toUpperCase()}</span>
+    <p class="hero-enter font-heading text-xs font-semibold uppercase tracking-[0.3em] text-white/75 sm:text-sm" style="--enter-delay: 1">
+      Hola, soy
+    </p>
+
+    <h1
+      id="hero-title"
+      class="hero-enter mt-3 text-balance font-heading text-3xl font-bold uppercase leading-tight tracking-wide text-white sm:text-4xl md:text-5xl"
+      style="--enter-delay: 2"
+    >
+      {firstName} <span class="text-primary">{lastNames}</span>
     </h1>
 
-    <!-- Description -->
-    <p
-      class="mx-auto mb-5 max-w-xl px-2 text-sm leading-relaxed text-white/80 sm:mb-6 sm:text-base"
-    >
-      {hero.tagline}. Actualmente en 5to semestre en la Universidad Continental - Cusco, me apasiona
-      la optimización de procesos y la mejora continua. En este portafolio quiero compartir mis
+    <p class="hero-enter mt-4 font-heading text-sm font-medium text-white/90 sm:text-base" style="--enter-delay: 3">
+      <span class="block sm:inline">Estudiante de Ingeniería Industrial</span>
+      <span class="mx-2 hidden text-primary sm:inline" aria-hidden="true">/</span>
+      <span class="block sm:inline">Universidad Continental - Cusco</span>
+    </p>
+
+    <p class="hero-enter mx-auto mt-5 max-w-xl text-[0.9375rem] leading-relaxed text-white/75 sm:text-base" style="--enter-delay: 4">
+      Me apasiona la optimización de procesos y la mejora continua. En este portafolio comparto mis
       proyectos y experiencias académicas.
     </p>
 
-    <!-- CTA Button -->
-    <a
-      href="#about"
-      class="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-primary/90 sm:px-6 sm:py-2.5"
-    >
-      Empezar
-      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-      </svg>
-    </a>
+    <div class="hero-enter mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" style="--enter-delay: 5">
+      <a href="#about" class="btn-primary w-full sm:w-auto">
+        Conóceme
+        <Icon name="chevron-down" class="h-4 w-4" strokeWidth={2.5} />
+      </a>
+      <a href={hero.ctaHref ?? "/projects"} class="btn-light w-full sm:w-auto">
+        {hero.ctaLabel}
+      </a>
+    </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-enter {
+      animation: hero-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--enter-delay, 0) * 90ms + 100ms);
+    }
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
 
 <script>
   const canvas = document.getElementById("hero-network-canvas") as HTMLCanvasElement | null;

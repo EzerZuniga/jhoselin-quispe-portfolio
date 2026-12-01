@@ -98,9 +98,9 @@ export function generatePersonSchema() {
       width: 1200,
       height: 630,
     },
-    jobTitle: "Estudiante de Ingenieria Industrial",
+    jobTitle: "Estudiante de Ingeniería Industrial",
     description:
-      "Estudiante de 5to semestre en la Universidad Continental - Cusco, especializada en mejora de procesos y analisis de datos",
+      "Estudiante de Ingeniería Industrial en la Universidad Continental - Cusco, enfocada en mejora de procesos y análisis de datos",
     alumniOf: {
       "@type": "EducationalOrganization",
       name: "Universidad Continental",

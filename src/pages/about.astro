@@ -1,39 +1,46 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
+import Icon from "@components/ui/Icon.astro";
+import PageHeader from "@components/ui/PageHeader.astro";
+import SectionTitle from "@components/ui/SectionTitle.astro";
+import type { IconName } from "@components/ui/icons";
+import { profileInterests } from "@modules/profile";
+import { fetchProjects } from "@modules/projects";
+import { fetchEvents } from "@modules/events";
 
+const [projects, events] = await Promise.all([fetchProjects(), fetchEvents()]);
+
+// Figures derived from real content, so they stay accurate as the portfolio grows.
 const indicadores = [
-  { valor: "5to", etiqueta: "semestre" },
-  { valor: "4", etiqueta: "áreas de interés" },
-  { valor: "90%", etiqueta: "enfoque analítico" },
+  { valor: projects.length, etiqueta: "proyectos" },
+  { valor: events.length, etiqueta: "eventos y talleres" },
+  { valor: profileInterests.length, etiqueta: "áreas de interés" },
 ];
 
-const fortalezas = [
+const fortalezas: { titulo: string; descripcion: string; icono: IconName }[] = [
   {
     titulo: "Mejora de procesos",
     descripcion:
       "Identifico cuellos de botella, reviso flujos de trabajo y propongo acciones de mejora medibles.",
-    icono:
-      "M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z",
+    icono: "chart-bar",
   },
   {
     titulo: "Análisis de datos",
     descripcion:
       "Transformo información académica y operativa en conclusiones claras para decidir con evidencia.",
-    icono:
-      "M3 3v18h18M7.5 15.75l3.75-3.75 3 3L20.25 9M7.5 7.5h.008v.008H7.5V7.5zm3.75 0h.008v.008h-.008V7.5zm3.75 0h.008v.008H15V7.5z",
+    icono: "chart-line",
   },
   {
     titulo: "Gestión de calidad",
     descripcion:
       "Aplico criterios de orden, trazabilidad y control para mejorar resultados de manera sostenible.",
-    icono: "M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+    icono: "check-circle",
   },
   {
     titulo: "Tecnología industrial",
     descripcion:
       "Exploro herramientas digitales, automatización e IA como apoyo para procesos más eficientes.",
-    icono:
-      "M8.25 3v1.5M15.75 3v1.5M3 8.25h18M4.5 6.75A2.25 2.25 0 016.75 4.5h10.5a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25H6.75a2.25 2.25 0 01-2.25-2.25V6.75zM8.25 12h7.5M8.25 15h4.5",
+    icono: "cpu",
   },
 ];
 
@@ -57,273 +64,180 @@ const metodologia = [
 <PageLayout
   title="Sobre mí"
   description="Conoce más sobre Jhoselin Quispe Luque, estudiante de Ingeniería Industrial en la Universidad Continental - Cusco, enfocada en mejora de procesos y análisis de datos."
+  navOverlay
 >
-  <section class="relative overflow-hidden bg-white text-slate-950">
-    <div
-      class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-sky-50 to-white"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="absolute right-0 top-16 hidden h-56 w-56 border border-primary/15 bg-primary/[0.025] lg:block"
-      aria-hidden="true"
-    >
-    </div>
+  <PageHeader
+    title="Sobre mí"
+    subtitle="Estudiante de Ingeniería Industrial enfocada en procesos, datos y mejora continua."
+    breadcrumbs={[{ label: "Sobre mí" }]}
+  />
 
-    <div class="container-custom relative py-12 sm:py-14 lg:py-16">
-      <div class="mx-auto mb-10 max-w-3xl text-center">
-        <h1
-          class="text-2xl font-extrabold uppercase tracking-wide text-slate-950 sm:text-3xl md:text-4xl"
-        >
-          Sobre mi perfil
-        </h1>
-        <div class="mt-4 flex items-center justify-center" aria-hidden="true">
-          <span class="h-0.5 w-10 bg-primary sm:w-12"></span>
-          <span class="h-4 w-4 rounded-full border-2 border-primary bg-white"></span>
-          <span class="-ml-1 h-4 w-4 rounded-full border-2 border-primary bg-white"></span>
-          <span class="h-0.5 w-10 bg-primary sm:w-12"></span>
-        </div>
-      </div>
+  <!-- Intro -->
+  <section class="section" aria-labelledby="intro-title">
+    <div class="container-custom grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal>
+        <p class="eyebrow">Perfil</p>
+        <h2 id="intro-title" class="mt-3 text-balance font-heading text-2xl font-semibold sm:text-3xl">
+          Ingeniería Industrial con enfoque en procesos, datos y mejora continua.
+        </h2>
+        <p class="mt-5 text-base leading-relaxed">
+          Soy Jhoselin Quispe Luque, estudiante de Ingeniería Industrial en la Universidad
+          Continental - Cusco. Me interesa convertir problemas operativos en oportunidades de mejora
+          usando análisis, criterio técnico y herramientas digitales.
+        </p>
 
-      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-        <div class="w-full max-w-2xl text-left">
-          <h1
-            class="max-w-2xl text-3xl font-extrabold tracking-normal text-slate-950 sm:text-4xl lg:text-5xl"
-          >
-            Ingeniería Industrial con enfoque en procesos, datos y mejora continua.
-          </h1>
-          <p class="mt-5 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">
-            Soy Jhoselin Quispe Luque, estudiante de Ingeniería Industrial en la Universidad
-            Continental - Cusco. Me interesa convertir problemas operativos en oportunidades de
-            mejora usando análisis, criterio técnico y herramientas digitales.
-          </p>
-
-          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="/projects"
-              class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-bold text-white shadow-[0_14px_32px_rgba(33,150,243,0.30)] transition hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            >
-              Ver proyectos
-              <svg
-                class="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"
-                ></path>
-              </svg>
-            </a>
-            <a
-              href="/contact"
-              class="inline-flex items-center justify-center rounded-md border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-[0_12px_28px_rgba(15,23,42,0.10)] transition hover:-translate-y-0.5 hover:border-primary/45 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-            >
-              Contactar
-            </a>
-          </div>
-
-          <div class="mt-8 grid max-w-xl grid-cols-3 gap-3">
-            {
-              indicadores.map((item) => (
-                <div class="rounded-md border border-slate-200 bg-white px-3 py-4 text-center shadow-[0_12px_28px_rgba(15,23,42,0.08)]">
-                  <p class="text-2xl font-extrabold leading-none text-primary">{item.valor}</p>
-                  <p class="mt-2 text-[0.68rem] font-bold uppercase leading-4 tracking-wide text-slate-600">
-                    {item.etiqueta}
-                  </p>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="relative mx-auto w-full max-w-[420px] lg:mr-0">
-          <div
-            class="absolute -bottom-4 -right-4 hidden h-full w-full rounded-lg border border-primary/30 sm:block"
-            aria-hidden="true"
-          >
-          </div>
-          <div
-            class="relative overflow-hidden rounded-lg border border-slate-200 bg-white p-3 shadow-[0_24px_62px_rgba(15,23,42,0.16)]"
-          >
-            <img
-              src="/images/profile/foto 2.jpeg"
-              alt="Jhoselin Quispe Luque"
-              class="h-[420px] w-full rounded-md object-cover object-[50%_38%] sm:h-[500px] lg:h-[540px]"
-              loading="eager"
-              fetchpriority="high"
-            />
-            <div
-              class="absolute bottom-5 left-5 right-5 rounded-md border border-slate-200 bg-white/95 p-4 text-left shadow-[0_16px_34px_rgba(15,23,42,0.16)] backdrop-blur"
-            >
-              <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
-                Universidad Continental
-              </p>
-              <p class="mt-1 text-base font-bold text-slate-950">Estudiante de 5to semestre</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <section class="bg-secondary/40 py-14 md:py-18 lg:py-20">
-      <div class="container-custom">
-        <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <div>
-            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
-              Perfil profesional
-            </p>
-            <h2 class="text-2xl font-extrabold text-foreground sm:text-3xl">
-              Una forma de trabajar orientada a claridad, orden y resultados.
-            </h2>
-            <div class="mt-6 space-y-4 text-sm leading-7 text-muted-foreground sm:text-base">
-              <p>
-                Me caracterizo por un enfoque reflexivo y analítico: antes de resolver, busco
-                entender causas, restricciones y objetivos. Ese proceso me ayuda a proponer mejoras
-                con sentido práctico, no solo soluciones teóricas.
-              </p>
-              <p>
-                Mi interés está en la mejora continua, el análisis de datos y la aplicación
-                responsable de tecnología en contextos industriales y académicos.
-              </p>
-            </div>
-          </div>
-
-          <div class="grid gap-4 sm:grid-cols-2">
-            {
-              fortalezas.map((item) => (
-                <article class="group rounded-lg border border-border bg-card p-6 shadow-[0_16px_40px_rgba(15,23,42,0.10)] transition duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_22px_52px_rgba(15,23,42,0.18)]">
-                  <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-md bg-primary text-white shadow-[0_12px_26px_rgba(33,150,243,0.35)]">
-                    <svg
-                      class="h-6 w-6"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                    >
-                      <path stroke-linecap="round" stroke-linejoin="round" d={item.icono} />
-                    </svg>
-                  </div>
-                  <h3 class="text-base font-bold text-foreground">{item.titulo}</h3>
-                  <p class="mt-3 text-sm leading-6 text-muted-foreground">{item.descripcion}</p>
-                </article>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-background py-16 md:py-20 lg:py-24">
-      <div class="container-custom">
-        <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
-          <article
-            class="rounded-lg border border-border bg-card p-6 shadow-[0_20px_52px_rgba(15,23,42,0.12)] sm:p-8"
-          >
-            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">Formación</p>
-            <h2 class="text-2xl font-extrabold text-foreground">Ingeniería Industrial</h2>
-            <p class="mt-2 text-sm font-semibold text-primary">Universidad Continental - Cusco</p>
-            <div class="mt-6 border-l-2 border-primary/35 pl-6">
-              <span
-                class="inline-flex rounded-md bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary"
-              >
-                2023 - Actualidad
-              </span>
-              <p class="mt-4 text-sm leading-7 text-muted-foreground sm:text-base">
-                Actualmente curso el quinto semestre, fortaleciendo conocimientos en gestión de
-                operaciones, control de calidad, análisis de procesos y optimización.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="rounded-lg border border-primary/20 bg-card p-6 shadow-[0_20px_52px_rgba(15,23,42,0.12)] sm:p-8"
-          >
-            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
-              Método de trabajo
-            </p>
-            <h2 class="text-2xl font-extrabold text-foreground">Cómo abordo un problema</h2>
-            <ol class="mt-7 space-y-4">
-              {
-                metodologia.map((paso, index) => (
-                  <li class="flex gap-4">
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-sm font-extrabold text-white">
-                      {index + 1}
-                    </span>
-                    <span class="pt-1 text-sm leading-6 text-muted-foreground">{paso}</span>
-                  </li>
-                ))
-              }
-            </ol>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-secondary/40 py-16 md:py-20 lg:py-24">
-      <div class="container-custom">
-        <div class="mx-auto mb-10 max-w-3xl text-center">
-          <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">Habilidades</p>
-          <h2 class="text-2xl font-extrabold text-foreground sm:text-3xl">
-            Capacidades que conectan análisis técnico y comunicación clara.
-          </h2>
-        </div>
-
-        <div class="grid gap-4 md:grid-cols-2">
+        <ul class="mt-8 grid grid-cols-3 gap-3">
           {
-            habilidades.map((skill) => (
-              <div class="rounded-lg border border-border bg-card p-5 shadow-[0_14px_34px_rgba(15,23,42,0.10)]">
-                <div class="mb-3 flex items-center justify-between gap-4">
-                  <span class="text-sm font-bold text-foreground">{skill.nombre}</span>
-                  <span class="text-sm font-extrabold text-primary">{skill.nivel}%</span>
-                </div>
-                <div class="h-2 overflow-hidden rounded-sm bg-secondary">
-                  <div
-                    class="h-full rounded-sm bg-primary shadow-[0_0_18px_rgba(33,150,243,0.5)]"
-                    style={`width: ${skill.nivel}%`}
-                  />
-                </div>
-              </div>
+            indicadores.map((item) => (
+              <li class="card px-3 py-4 text-center">
+                <p class="font-heading text-2xl font-bold leading-none text-primary-strong">{item.valor}</p>
+                <p class="mt-2 font-heading text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {item.etiqueta}
+                </p>
+              </li>
             ))
           }
-        </div>
-      </div>
-    </section>
+        </ul>
 
-    <section class="relative overflow-hidden bg-white py-16 text-slate-950 md:py-20">
-      <div
-        class="absolute inset-0 bg-[linear-gradient(135deg,rgba(33,150,243,0.12),transparent_46%)]"
-        aria-hidden="true"
-      >
-      </div>
-      <div class="container-custom relative">
-        <div class="grid items-center gap-8 md:grid-cols-[1fr_auto]">
-          <div>
-            <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-primary">
-              Siguiente paso
-            </p>
-            <h2 class="max-w-2xl text-2xl font-extrabold sm:text-3xl">
-              Revisa los proyectos donde aplico mejora continua, análisis y criterio industrial.
-            </h2>
-          </div>
-          <a
-            href="/projects"
-            class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-extrabold text-white shadow-[0_18px_42px_rgba(33,150,243,0.30)] transition hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          >
-            Ir a proyectos
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"
-              ></path>
-            </svg>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href="/projects" class="btn-primary">
+            Ver proyectos
+            <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
           </a>
+          <a href="/contact" class="btn-outline">Contactar</a>
         </div>
       </div>
-    </section>
+
+      <div class="mx-auto w-full max-w-[420px] lg:mr-0" data-reveal style="--reveal-delay: 1">
+        <img
+          src="/images/profile/foto 6.jpeg"
+          alt="Retrato de Jhoselin Quispe Luque"
+          width="420"
+          height="540"
+          class="aspect-[4/5] w-full object-cover object-[50%_38%]"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Strengths -->
+  <section class="section section--gray" aria-labelledby="strengths-title">
+    <div class="container-custom">
+      <SectionTitle
+        id="strengths-title"
+        title="Perfil profesional"
+        subtitle="Una forma de trabajar orientada a claridad, orden y resultados. Antes de resolver, busco entender causas, restricciones y objetivos."
+      />
+
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          fortalezas.map((item, index) => (
+            <li class="offer" data-reveal style={`--reveal-delay: ${index}`}>
+              <Icon name={item.icono} class="mx-auto mb-4 h-9 w-9 text-primary" strokeWidth={1.5} />
+              <h3 class="font-heading text-base font-semibold">{item.titulo}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{item.descripcion}</p>
+              <Icon name={item.icono} class="offer__icon-bg" strokeWidth={1.25} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Education + method -->
+  <section class="section" aria-label="Formación y método de trabajo">
+    <div class="container-custom grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <div data-reveal>
+        <SectionTitle title="Formación" align="left" class="!mb-8" />
+
+        <ol class="relative ml-4 border-l border-border">
+          <li class="relative pb-2 pl-8">
+            <span class="absolute -left-[1.3rem] top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 border-border bg-white text-primary" aria-hidden="true">
+              <Icon name="academic" class="h-5 w-5" />
+            </span>
+            <span class="inline-block rounded border border-border px-3 py-1 font-heading text-2xs font-semibold uppercase tracking-wider text-primary-strong">
+              2023 – Actualidad
+            </span>
+            <div class="card card-hover mt-3 p-6">
+              <h3 class="font-heading text-lg font-semibold">Ingeniería Industrial</h3>
+              <p class="mt-1 font-heading text-sm font-medium text-primary-strong">Universidad Continental - Cusco</p>
+              <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Formación orientada a la gestión de operaciones, el control de calidad, el análisis
+                de procesos y la optimización de recursos.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 1">
+        <SectionTitle title="Cómo abordo un problema" align="left" class="!mb-8" />
+
+        <ol class="space-y-4">
+          {
+            metodologia.map((paso, index) => (
+              <li class="card flex items-center gap-4 p-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-primary-strong font-heading text-sm font-bold text-white">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span class="text-sm leading-relaxed">{paso}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section section--gray" aria-labelledby="skills-title">
+    <div class="container-custom">
+      <SectionTitle
+        id="skills-title"
+        title="Habilidades"
+        subtitle="Capacidades que conectan análisis técnico y comunicación clara."
+      />
+
+      <ul class="grid gap-x-12 gap-y-8 md:grid-cols-2">
+        {
+          habilidades.map((skill, index) => (
+            <li data-reveal style={`--reveal-delay: ${index % 2}`}>
+              <div class="mb-2.5 flex items-baseline justify-between gap-4">
+                <span id={`skill-${index}`} class="font-heading text-sm font-semibold text-heading">{skill.nombre}</span>
+                <span class="font-heading text-sm font-semibold text-primary-strong" aria-hidden="true">{skill.nivel}%</span>
+              </div>
+              <div
+                class="h-2 overflow-hidden rounded-full bg-border"
+                role="progressbar"
+                aria-labelledby={`skill-${index}`}
+                aria-valuenow={skill.nivel}
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="skill-fill h-full rounded-full bg-primary" style={`width: ${skill.nivel}%`}></div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-white py-14 md:py-16" aria-labelledby="about-cta-title">
+    <div class="container-custom flex flex-col items-start justify-between gap-6 md:flex-row md:items-center" data-reveal>
+      <div>
+        <p class="eyebrow">Siguiente paso</p>
+        <h2 id="about-cta-title" class="mt-2 max-w-2xl text-balance font-heading text-xl font-semibold text-heading sm:text-2xl">
+          Revisa los proyectos donde aplico mejora continua, análisis y criterio industrial.
+        </h2>
+      </div>
+      <a href="/projects" class="btn-primary shrink-0">
+        Ir a proyectos
+        <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+      </a>
+    </div>
   </section>
 </PageLayout>

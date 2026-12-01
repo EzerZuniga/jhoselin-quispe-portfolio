@@ -26,6 +26,10 @@ describe("formatDate", () => {
     expect(formatted).toBeTruthy();
   });
 
+  it("should keep the calendar day of date-only values regardless of timezone", () => {
+    expect(formatDate("2024-07-20")).toBe("20 de julio de 2024");
+  });
+
   it("should handle invalid dates gracefully", () => {
     const formatted = formatDate("invalid-date");
     expect(formatted).toBe("invalid-date");

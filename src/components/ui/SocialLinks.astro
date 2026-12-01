@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+import { socialLinks as allLinks, type SocialLink } from "@config/social.config";
+
+interface Props {
+  links?: SocialLink[];
+  /**
+   * outline: bordered squares (naisser style) for light backgrounds
+   * light:   same shape for dark/transparent backgrounds
+   * solid:   filled squares for the dark footer
+   */
+  variant?: "outline" | "light" | "solid";
+  size?: "sm" | "md";
+  class?: string;
+  label?: string;
+}
+
+const {
+  links = allLinks,
+  variant = "outline",
+  size = "sm",
+  class: className,
+  label = "Redes sociales",
+} = Astro.props;
+
+const variants = {
+  outline:
+    "border-border text-muted-foreground hover:border-primary/40 hover:bg-primary/10 hover:text-primary-strong",
+  light: "border-white/40 text-white/85 hover:border-primary hover:bg-primary hover:text-white",
+  solid: "border-transparent bg-white/10 text-white/80 hover:bg-white/15 hover:text-white",
+};
+
+const sizes = {
+  sm: { box: "h-8 w-8", icon: "h-3.5 w-3.5" },
+  md: { box: "h-10 w-10", icon: "h-4 w-4" },
+};
+---
+
+<ul class:list={["flex flex-wrap items-center gap-2", className]} aria-label={label}>
+  {
+    links.map((link) => (
+      <li>
+        <a
+          href={link.href}
+          target={link.external ? "_blank" : undefined}
+          rel={link.external ? "noopener noreferrer" : undefined}
+          class:list={[
+            "flex items-center justify-center rounded border transition-colors duration-200",
+            sizes[size].box,
+            variants[variant],
+          ]}
+          aria-label={link.external ? `${link.label} (se abre en una pestaña nueva)` : link.label}
+          title={link.label}
+        >
+          <Icon name={link.icon} class={sizes[size].icon} />
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,100 +1,77 @@
 import type { Config } from "tailwindcss";
 import typography from "@tailwindcss/typography";
 
+const token = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 const config: Config = {
-  darkMode: "class",
   content: ["./src/**/*.{astro,html,md,mdx,js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: "rgb(var(--color-background) / <alpha-value>)",
-        foreground: "rgb(var(--color-foreground) / <alpha-value>)",
+        background: token("background"),
+        foreground: token("foreground"),
+        heading: token("heading"),
         muted: {
-          DEFAULT: "rgb(var(--color-muted) / <alpha-value>)",
-          foreground: "rgb(var(--color-muted-foreground) / <alpha-value>)",
+          DEFAULT: token("muted"),
+          foreground: token("muted-foreground"),
         },
-        border: "rgb(var(--color-border) / <alpha-value>)",
+        border: token("border"),
         card: {
-          DEFAULT: "rgb(var(--color-card) / <alpha-value>)",
-          foreground: "rgb(var(--color-card-foreground) / <alpha-value>)",
+          DEFAULT: token("card"),
+          foreground: token("card-foreground"),
         },
         primary: {
-          DEFAULT: "rgb(var(--color-primary) / <alpha-value>)",
-          foreground: "rgb(var(--color-primary-foreground) / <alpha-value>)",
+          DEFAULT: token("primary"),
+          strong: token("primary-strong"),
+          light: token("primary-light"),
+          foreground: token("primary-foreground"),
         },
         secondary: {
-          DEFAULT: "rgb(var(--color-secondary) / <alpha-value>)",
-          foreground: "rgb(var(--color-secondary-foreground) / <alpha-value>)",
+          DEFAULT: token("secondary"),
+          foreground: token("secondary-foreground"),
         },
         accent: {
-          DEFAULT: "rgb(var(--color-accent) / <alpha-value>)",
-          foreground: "rgb(var(--color-accent-foreground) / <alpha-value>)",
+          DEFAULT: token("accent"),
+          foreground: token("accent-foreground"),
         },
-        success: "rgb(var(--color-success) / <alpha-value>)",
-        warning: "rgb(var(--color-warning) / <alpha-value>)",
-        error: "rgb(var(--color-error) / <alpha-value>)",
-        brand: {
-          DEFAULT: "#1a73e8",
-          light: "#4f8ff4",
-          dark: "#174ea6",
+        dark: {
+          DEFAULT: token("dark"),
+          deep: token("dark-deep"),
         },
+        success: token("success"),
+        warning: token("warning"),
+        error: token("error"),
       },
       fontFamily: {
-        sans: ["'Inter Variable'", "'Inter'", "system-ui", "sans-serif"],
+        sans: ["Roboto", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        heading: ["Montserrat", "Roboto", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
       fontSize: {
-        "2xs": ["0.625rem", { lineHeight: "0.75rem" }],
+        "2xs": ["0.6875rem", { lineHeight: "1rem" }],
       },
-      spacing: {
-        "18": "4.5rem",
-        "112": "28rem",
-        "128": "32rem",
-      },
-      borderRadius: {
-        "4xl": "2rem",
+      maxWidth: {
+        container: "1140px",
       },
       boxShadow: {
-        glow: "0 0 20px rgba(26, 115, 232, 0.3)",
-        "glow-lg": "0 0 40px rgba(26, 115, 232, 0.4)",
-        soft: "0 2px 8px 0 rgba(0, 0, 0, 0.08)",
-        "soft-lg": "0 4px 16px 0 rgba(0, 0, 0, 0.12)",
-        "soft-xl": "0 8px 24px 0 rgba(0, 0, 0, 0.16)",
-        "3xl": "0 20px 40px -12px rgba(0, 0, 0, 0.25)",
-        "inner-lg": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.06)",
+        card: "0 4px 10px -2px rgba(11, 31, 58, 0.1), 0 20px 40px -10px rgba(11, 31, 58, 0.2)",
+        "card-sm": "0 2px 6px rgba(11, 31, 58, 0.06), 0 10px 24px -8px rgba(11, 31, 58, 0.14)",
+        nav: "0 1px 0 rgba(11, 31, 58, 0.06), 0 8px 24px -8px rgba(11, 31, 58, 0.16)",
+        glow: "0 4px 6px -1px rgba(31, 108, 214, 0.25), 0 10px 24px -4px rgba(45, 132, 251, 0.4)",
       },
       animation: {
-        "fade-in": "fadeIn 0.5s ease-out forwards",
-        "fade-up": "fadeUp 0.5s ease-out forwards",
-        "slide-in-left": "slideInLeft 0.5s ease-out forwards",
-        "slide-in-right": "slideInRight 0.5s ease-out forwards",
-        float: "float 3s ease-in-out infinite",
-        pulse: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "fade-in": "fadeIn 0.3s ease-out both",
+        "fade-up": "fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
       keyframes: {
         fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
         fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+          from: { opacity: "0", transform: "translateY(16px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
-        slideInLeft: {
-          "0%": { opacity: "0", transform: "translateX(-20px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        slideInRight: {
-          "0%": { opacity: "0", transform: "translateX(20px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-10px)" },
-        },
-      },
-      transitionDuration: {
-        "400": "400ms",
       },
     },
   },

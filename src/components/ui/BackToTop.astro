@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<a
+  href="#top"
+  id="back-to-top"
+  class="pointer-events-none fixed bottom-5 right-5 z-40 flex h-11 w-11 translate-y-1 items-center justify-center rounded-md bg-primary-strong text-white opacity-0 shadow-sm transition-[opacity,transform,background-color] duration-200 hover:bg-primary-strong/90 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
+  aria-label="Volver arriba"
+  title="Volver arriba"
+>
+  <Icon name="arrow-up" class="h-5 w-5" strokeWidth={2.25} />
+</a>
+
+<script>
+  const button = document.getElementById("back-to-top");
+
+  if (button) {
+    // A sentinel 600px below the top avoids a scroll listener entirely.
+    const sentinel = document.createElement("div");
+    sentinel.setAttribute("aria-hidden", "true");
+    sentinel.style.cssText = "position:absolute;top:600px;left:0;width:1px;height:1px;pointer-events:none;";
+    document.body.prepend(sentinel);
+
+    new IntersectionObserver(([entry]) => {
+      const visible = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      button.dataset.visible = String(visible);
+    }).observe(sentinel);
+
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+      document.getElementById("main")?.focus({ preventScroll: true });
+    });
+  }
+</script>

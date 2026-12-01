@@ -1,0 +1,67 @@
+---
+/**
+ * Section heading in the naisser.com style: uppercase Montserrat title with a
+ * line + diamond ornament underneath and an optional muted subtitle.
+ */
+interface Props {
+  title: string;
+  subtitle?: string;
+  /** Use on dark backgrounds */
+  tone?: "default" | "light";
+  align?: "center" | "left";
+  as?: "h1" | "h2";
+  id?: string;
+  class?: string;
+}
+
+const {
+  title,
+  subtitle,
+  tone = "default",
+  align = "center",
+  as: Tag = "h2",
+  id,
+  class: className,
+}: Props = Astro.props;
+
+const isLight = tone === "light";
+const isCenter = align === "center";
+---
+
+<header
+  class:list={["mb-10 md:mb-14", isCenter ? "mx-auto max-w-2xl text-center" : "text-left", className]}
+  data-reveal
+>
+  <Tag
+    id={id}
+    class:list={[
+      "font-heading text-2xl font-semibold uppercase tracking-wide sm:text-[1.75rem]",
+      isLight ? "text-white" : "text-heading",
+    ]}
+  >
+    {title}
+  </Tag>
+
+  <div
+    class:list={["mt-4 flex items-center gap-1.5", isCenter && "justify-center"]}
+    aria-hidden="true"
+  >
+    <span class="h-0.5 w-8 bg-primary"></span>
+    <span class="h-2.5 w-2.5 rotate-45 border-2 border-primary"></span>
+    <span class="h-2.5 w-2.5 rotate-45 border-2 border-primary"></span>
+    <span class="h-0.5 w-8 bg-primary"></span>
+  </div>
+
+  {
+    subtitle && (
+      <p
+        class:list={[
+          "mt-4 text-[0.9375rem] leading-relaxed tracking-[0.02em]",
+          isLight ? "text-white/75" : "text-muted-foreground",
+        ]}
+      >
+        {subtitle}
+      </p>
+    )
+  }
+</header>

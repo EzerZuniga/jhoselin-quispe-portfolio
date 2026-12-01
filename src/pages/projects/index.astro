@@ -1,119 +1,123 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
+import Icon from "@components/ui/Icon.astro";
+import PageHeader from "@components/ui/PageHeader.astro";
 import { ProjectGrid, fetchProjects } from "@modules/projects";
 
 const projects = await fetchProjects();
 
-// Get unique technologies for filter
-const allTechnologies = [...new Set(projects.flatMap((p) => p.technologies))].slice(0, 8);
+// Only offer filters that match at least two projects; single-use tags add noise.
+const technologyCounts = projects
+  .flatMap((p) => p.technologies)
+  .reduce<Map<string, number>>((acc, tech) => acc.set(tech, (acc.get(tech) ?? 0) + 1), new Map());
+const filters = [...technologyCounts]
+  .filter(([, count]) => count > 1)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8)
+  .map(([tech]) => tech);
 ---
 
 <PageLayout
   title="Proyectos Académicos"
   description="Proyectos desarrollados durante la formación de Jhoselin Quispe Luque en Ingeniería Industrial, aplicando metodologías de mejora continua y análisis de datos."
+  navOverlay
 >
-  <!-- Hero -->
-  <section class="container-custom section">
-    <div class="mx-auto max-w-3xl text-center">
-      <span
-        class="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary"
-      >
-        Portafolio
-      </span>
-      <h1 class="mb-6 text-4xl font-bold text-foreground sm:text-5xl">Proyectos Académicos</h1>
-      <p class="text-xl text-muted-foreground">
-        Trabajos desarrollados durante mi formación en Ingeniería Industrial, aplicando metodologías
-        de mejora continua y análisis de procesos.
-      </p>
+  <PageHeader
+    title="Proyectos académicos"
+    subtitle="Trabajos desarrollados durante mi formación, aplicando metodologías de mejora continua y análisis de procesos."
+    breadcrumbs={[{ label: "Proyectos" }]}
+  />
+
+  <section class="section" aria-label="Listado de proyectos">
+    <div class="container-custom">
+      {
+        filters.length > 0 && (
+          <div class="mb-10 flex flex-col items-center gap-3">
+            <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrar proyectos por herramienta">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+                Todos
+              </button>
+              {filters.map((tech) => (
+                <button type="button" class="filter-btn" data-filter={tech.toLowerCase()} aria-pressed="false">
+                  {tech}
+                </button>
+              ))}
+            </div>
+            <p id="filter-status" class="text-xs text-muted-foreground" aria-live="polite">
+              {projects.length} proyectos
+            </p>
+          </div>
+        )
+      }
+
+      <ProjectGrid projects={projects} headingLevel="h2" />
     </div>
   </section>
 
-  <!-- Filters -->
-  {
-    allTechnologies.length > 0 && (
-      <section class="container-custom pb-8">
-        <div class="flex flex-wrap justify-center gap-2">
-          <button
-            class="filter-btn rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors duration-200"
-            data-filter="all"
-            aria-pressed="true"
-          >
-            Todos
-          </button>
-          {allTechnologies.map((tech) => (
-            <button
-              class="filter-btn rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground transition-colors duration-200 hover:bg-secondary/80"
-              data-filter={tech.toLowerCase()}
-              aria-pressed="false"
-            >
-              {tech}
-            </button>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  <!-- Projects Grid -->
-  <ProjectGrid projects={projects} showLink={false} />
-
-  <!-- CTA -->
-  <section class="container-custom section">
-    <div
-      class="mx-auto max-w-3xl rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/10 via-accent/10 to-primary/10 p-8 text-center sm:p-12"
-    >
-      <h2 class="mb-4 text-2xl font-bold text-foreground sm:text-3xl">
-        ¿Tienes un proyecto en mente?
-      </h2>
-      <p class="mb-6 text-muted-foreground">
-        Me encantaría ayudarte a convertir tu idea en realidad. ¡Hablemos!
-      </p>
-      <a
-        href="/contact"
-        class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 font-medium text-primary-foreground transition-all duration-200 hover:bg-primary/90"
-      >
-        Iniciar conversación
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
-        </svg>
-      </a>
+  <section class="section section--gray" aria-labelledby="projects-cta-title">
+    <div class="container-custom">
+      <div class="card mx-auto max-w-3xl px-6 py-10 text-center sm:px-12" data-reveal>
+        <Icon name="chat-bubble" class="mx-auto h-10 w-10 text-primary" strokeWidth={1.5} />
+        <h2 id="projects-cta-title" class="mt-4 font-heading text-xl font-semibold sm:text-2xl">
+          ¿Tienes un proyecto en mente?
+        </h2>
+        <p class="mx-auto mt-3 max-w-lg text-muted-foreground">
+          Me encantaría colaborar y convertir tu idea en una mejora real. ¡Hablemos!
+        </p>
+        <a href="/contact" class="btn-primary mt-7">
+          Iniciar conversación
+          <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+        </a>
+      </div>
     </div>
   </section>
 </PageLayout>
 
+<style>
+  .filter-btn {
+    border: 1px solid rgb(var(--color-border));
+    border-radius: 0.375rem;
+    padding: 0.375rem 0.875rem;
+    font-family: Montserrat, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgb(var(--color-heading));
+    background: #fff;
+    transition: all 200ms ease;
+  }
+
+  .filter-btn:hover {
+    border-color: rgb(var(--color-primary));
+    color: rgb(var(--color-primary-strong));
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    border-color: rgb(var(--color-primary-strong));
+    background: rgb(var(--color-primary-strong));
+    color: #fff;
+  }
+</style>
+
 <script>
-  // Simple filter functionality
-  document.addEventListener("DOMContentLoaded", () => {
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const projectCards = document.querySelectorAll("[data-technologies]");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const items = document.querySelectorAll<HTMLElement>("[data-project-grid] > li");
+  const status = document.getElementById("filter-status");
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const filter = btn.getAttribute("data-filter");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter ?? "all";
+      let visible = 0;
 
-        // Update button styles
-        filterButtons.forEach((b) => {
-          b.classList.remove("bg-primary", "text-primary-foreground");
-          b.classList.add("bg-secondary", "text-secondary-foreground", "hover:bg-secondary/80");
-          b.setAttribute("aria-pressed", "false");
-        });
-        btn.classList.remove("bg-secondary", "text-secondary-foreground", "hover:bg-secondary/80");
-        btn.classList.add("bg-primary", "text-primary-foreground");
-        btn.setAttribute("aria-pressed", "true");
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
 
-        // Filter projects
-        projectCards.forEach((card) => {
-          const technologies = card.getAttribute("data-technologies")?.toLowerCase() ?? "";
-          if (filter === "all" || technologies.includes(filter!)) {
-            (card as HTMLElement).style.display = "";
-          } else {
-            (card as HTMLElement).style.display = "none";
-          }
-        });
+      items.forEach((item) => {
+        const technologies = item.querySelector("[data-technologies]")?.getAttribute("data-technologies")?.split("|") ?? [];
+        const match = filter === "all" || technologies.includes(filter);
+        item.hidden = !match;
+        if (match) visible += 1;
       });
+
+      if (status) status.textContent = `${visible} ${visible === 1 ? "proyecto" : "proyectos"}`;
     });
   });
 </script>

@@ -1,192 +1,103 @@
 ---
 import PageLayout from "@layouts/PageLayout.astro";
+import Icon from "@components/ui/Icon.astro";
+import SectionTitle from "@components/ui/SectionTitle.astro";
 import {
-  ProfileHero as ProfileHeroSection,
-  ProfileAbout as ProfileAboutSection,
-  ProfileInterests as ProfileInterestsSection,
-  profileHero,
+  ProfileAbout,
+  ProfileFacts,
+  ProfileHero,
+  ProfileInterests,
   profileAbout,
+  profileHero,
   profileInterests,
 } from "@modules/profile";
 import { ProjectGrid, fetchProjects } from "@modules/projects";
 import { EventList, fetchEvents } from "@modules/events";
+import type { ProfileFact } from "@app-types/profile";
 
 const [projects, events] = await Promise.all([fetchProjects(), fetchEvents()]);
 
-// Limit items for homepage
 const featuredProjects = projects.slice(0, 3);
 const recentEvents = events.slice(0, 3);
+
+// Every figure is derived from real content, so it stays honest as content grows.
+const toolsCount = new Set(projects.flatMap((project) => project.technologies)).size;
+const facts: ProfileFact[] = [
+  { icon: "briefcase", value: toolsCount, label: "Herramientas aplicadas" },
+  { icon: "folder", value: projects.length, label: "Proyectos académicos" },
+  { icon: "calendar", value: events.length, label: "Eventos y talleres" },
+  { icon: "light-bulb", value: profileInterests.length, label: "Áreas de interés" },
+];
 ---
 
 <PageLayout
   title="Jhoselin Quispe Luque | Estudiante de Ingeniería Industrial"
   description="Portafolio académico de Jhoselin Quispe Luque. Estudiante de Ingeniería Industrial en la Universidad Continental - Cusco, enfocada en mejora de procesos y análisis de datos."
+  navOverlay
 >
-  <ProfileHeroSection hero={profileHero} />
+  <ProfileHero hero={profileHero} />
 
-  <ProfileAboutSection content={profileAbout} />
+  <ProfileAbout content={profileAbout} />
 
-  <ProfileInterestsSection interests={profileInterests} />
+  <ProfileInterests interests={profileInterests} />
 
-  <section class="bg-background py-16 md:py-20 lg:py-24">
+  <section class="section" aria-labelledby="projects-title">
     <div class="container-custom">
-      <div class="mb-10 text-center md:mb-12">
-        <h2
-          class="mb-4 text-xl font-bold uppercase tracking-wide text-foreground sm:text-2xl md:text-3xl"
-        >
-          MIS PROYECTOS
-        </h2>
+      <SectionTitle
+        id="projects-title"
+        title="Mis proyectos"
+        subtitle="Proyectos desarrollados durante mi formación en Ingeniería Industrial, aplicando metodologías y herramientas de mejora continua."
+      />
+      <ProjectGrid projects={featuredProjects} />
 
-        <div class="mb-4 flex items-center justify-center gap-2">
-          <span class="h-0.5 w-8 bg-primary"></span>
-          <svg
-            class="h-5 w-5 text-primary"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="12" r="3"></circle>
-            <circle cx="12" cy="12" r="8" stroke-dasharray="4 4"></circle>
-          </svg>
-          <span class="h-0.5 w-8 bg-primary"></span>
-        </div>
-
-        <p class="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
-          Proyectos desarrollados durante mi formación en Ingeniería Industrial, aplicando
-          metodologías y herramientas de mejora continua.
-        </p>
+      <div class="mt-12 text-center">
+        <a href="/projects" class="btn-outline">
+          Ver todos los proyectos
+          <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+        </a>
       </div>
-    </div>
-    <ProjectGrid projects={featuredProjects} limit={3} showTitle={false} />
-
-    <div class="container-custom mt-10 text-center">
-      <a
-        href="/projects"
-        class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
-      >
-        Ver todos los proyectos
-        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-        </svg>
-      </a>
     </div>
   </section>
 
+  <ProfileFacts facts={facts} />
+
   {
     recentEvents.length > 0 && (
-      <section class="bg-secondary/30 py-16 md:py-20 lg:py-24">
+      <section class="section section--gray" aria-labelledby="events-title">
         <div class="container-custom">
-          <div class="mb-10 text-center md:mb-12">
-            <h2 class="mb-4 text-xl font-bold uppercase tracking-wide text-foreground sm:text-2xl md:text-3xl">
-              EVENTOS Y CAPACITACIONES
-            </h2>
+          <SectionTitle
+            id="events-title"
+            title="Eventos y capacitaciones"
+            subtitle="Congresos, talleres y seminarios que complementan mi formación académica."
+          />
+          <EventList events={recentEvents} />
 
-            <div class="mb-4 flex items-center justify-center gap-2">
-              <span class="h-0.5 w-8 bg-primary" />
-              <svg
-                class="h-5 w-5 text-primary"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <circle cx="12" cy="12" r="3" />
-                <circle cx="12" cy="12" r="8" stroke-dasharray="4 4" />
-              </svg>
-              <span class="h-0.5 w-8 bg-primary" />
-            </div>
-
-            <p class="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
-              Congresos, talleres y seminarios que complementan mi formación académica.
-            </p>
+          <div class="mt-12 text-center">
+            <a href="/events" class="btn-outline">
+              Ver toda la formación
+              <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+            </a>
           </div>
-        </div>
-        <EventList events={recentEvents} limit={3} showTitle={false} />
-
-        <div class="container-custom mt-10 text-center">
-          <a
-            href="/events"
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
-          >
-            Ver todos los eventos
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
         </div>
       </section>
     )
   }
 
-  <section
-    class="relative overflow-hidden bg-slate-900 bg-cover bg-center bg-no-repeat py-16 md:py-20 lg:py-24"
-    style="background-image: url('/images/contacto.png');"
-  >
-    <div class="bg-slate-950/72 absolute inset-0" aria-hidden="true"></div>
-    <div
-      class="absolute inset-0 bg-gradient-to-b from-slate-950/35 via-slate-950/25 to-slate-950/50"
-      aria-hidden="true"
-    >
-    </div>
-
-    <div class="container-custom relative">
-      <div class="mx-auto max-w-3xl text-center">
-        <h2
-          class="mb-4 text-xl font-bold uppercase tracking-wide text-white sm:text-2xl md:text-3xl"
-        >
-          CONTACTO
-        </h2>
-
-        <div class="mb-4 flex items-center justify-center gap-2">
-          <span class="h-0.5 w-8 bg-primary"></span>
-          <svg
-            class="h-5 w-5 text-primary"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <circle cx="12" cy="12" r="3"></circle>
-            <circle cx="12" cy="12" r="8" stroke-dasharray="4 4"></circle>
-          </svg>
-          <span class="h-0.5 w-8 bg-primary"></span>
-        </div>
-
-        <p class="mx-auto mb-8 max-w-xl text-sm text-white/80 sm:text-base">
-          Estoy abierta a oportunidades de prácticas pre-profesionales, proyectos colaborativos y
-          nuevos retos en el área de Ingeniería Industrial.
-        </p>
-        <div class="flex flex-col justify-center gap-4 sm:flex-row">
-          <a
-            href="/contact"
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/90"
-          >
-            Contáctame
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"
-              ></path>
-            </svg>
-          </a>
-          <a
-            href="/about"
-            class="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-slate-800"
-          >
-            Conocer más
-          </a>
-        </div>
+  <!-- Contact CTA -->
+  <section class="bg-white py-16 md:py-20" aria-labelledby="cta-title">
+    <div class="container-custom">
+      <SectionTitle
+        id="cta-title"
+        title="¿Trabajamos juntos?"
+        subtitle="Estoy abierta a oportunidades de prácticas pre-profesionales, proyectos colaborativos y nuevos retos en el área de Ingeniería Industrial."
+        class="!mb-8"
+      />
+      <div class="flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
+        <a href="/contact" class="btn-primary w-full sm:w-auto">
+          Contáctame
+          <Icon name="arrow-right" class="h-4 w-4" strokeWidth={2.25} />
+        </a>
+        <a href="/about" class="btn-outline w-full sm:w-auto">Conocer más</a>
       </div>
     </div>
   </section>

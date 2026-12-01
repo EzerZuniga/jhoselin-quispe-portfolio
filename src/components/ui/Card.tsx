@@ -29,8 +29,8 @@ interface CardFooterProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const variantStyles = {
-  default: "bg-card border border-border",
-  elevated: "bg-card shadow-lg shadow-black/5",
+  default: "bg-card border border-border shadow-card-sm",
+  elevated: "bg-card shadow-card",
   outlined: "bg-transparent border-2 border-border",
   glass: "glass border border-border/50",
 };
@@ -52,7 +52,7 @@ export function Card({
 }: CardProps) {
   const baseStyles = "rounded-2xl overflow-hidden transition-all duration-300";
   const hoverStyles = hoverable
-    ? "hover:shadow-xl hover:shadow-black/10 hover:-translate-y-1 cursor-pointer"
+    ? "hover:shadow-card hover:-translate-y-1 cursor-pointer"
     : "";
 
   const classes = [

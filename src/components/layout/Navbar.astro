@@ -1,46 +1,42 @@
 ---
 import { mainNavigation } from "@config/navigation.config";
 import { publicSocialLinks } from "@config/social.config";
+import Icon from "@components/ui/Icon.astro";
+import SocialLinks from "@components/ui/SocialLinks.astro";
 
-const currentPath = Astro.url.pathname;
-const navLinks = mainNavigation;
-const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon, link.href]));
+interface Props {
+  /** Transparent over a dark hero until the user scrolls */
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+
+const normalize = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
+const currentPath = normalize(Astro.url.pathname);
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
 <header
-  class="fixed left-0 right-0 top-0 z-50 transition-all duration-300"
   id="site-header"
-  data-transparent="true"
+  class="site-header fixed inset-x-0 top-0 z-50"
+  data-overlay={String(overlay)}
+  data-scrolled="false"
 >
-  <nav
-    class="container-custom flex h-16 items-center justify-between"
-    aria-label="Navegación principal"
-  >
-    <!-- Logo - naisser.com style -->
-    <a href="/" class="group flex items-center gap-2">
-      <span class="navbar-text inline-flex items-center" aria-label="Jhoselin">
-        <svg class="h-8 w-auto sm:h-9" viewBox="0 0 180 36" role="img" aria-hidden="true">
-          <use href="/logo-jhoselin.svg#logo-jhoselin"></use>
-        </svg>
-        <span class="sr-only">Jhoselin</span>
-      </span>
+  <nav class="container-custom flex h-full items-center justify-between gap-6" aria-label="Navegación principal">
+    <a href="/" class="nav-brand shrink-0" aria-label="Jhoselin Quispe: ir al inicio">
+      <svg class="h-8 w-auto sm:h-9" viewBox="0 0 180 36" aria-hidden="true">
+        <use href="/logo-jhoselin.svg#logo-jhoselin"></use>
+      </svg>
     </a>
 
-    <!-- Desktop Navigation - naisser.com style -->
-    <ul class="hidden items-center gap-6 lg:flex">
+    <ul class="hidden items-center gap-7 lg:flex">
       {
-        navLinks.map((link) => {
-          const isActive = currentPath === link.href || currentPath.startsWith(link.href + "/");
+        mainNavigation.map((link) => {
+          const active = isActive(link.href);
           return (
             <li>
-              <a
-                href={link.href}
-                class:list={[
-                  "navbar-link text-sm font-medium transition-colors duration-200",
-                  isActive && "!text-primary",
-                ]}
-                aria-current={isActive ? "page" : undefined}
-              >
+              <a href={link.href} class="nav-link" aria-current={active ? "page" : undefined}>
                 {link.label}
               </a>
             </li>
@@ -49,157 +45,82 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
       }
     </ul>
 
-    <!-- Social Icons + Theme Toggle - naisser.com style -->
-    <div class="hidden items-center gap-3 lg:flex">
-      <!-- LinkedIn -->
-      <a
-        href={socialHref.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="navbar-icon-border navbar-icon flex h-9 w-9 items-center justify-center rounded-lg border transition-colors hover:border-primary hover:text-primary"
-        aria-label="LinkedIn"
-      >
-        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-          ></path>
-        </svg>
-      </a>
+    <ul class="hidden items-center gap-2 lg:flex" aria-label="Redes sociales">
+      {
+        publicSocialLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-social"
+              aria-label={`${link.label} (se abre en una pestaña nueva)`}
+              title={link.label}
+            >
+              <Icon name={link.icon} class="h-3.5 w-3.5" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
 
-      <!-- Instagram -->
-      <a
-        href={socialHref.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="navbar-icon-border navbar-icon flex h-9 w-9 items-center justify-center rounded-lg border transition-colors hover:border-primary hover:text-primary"
-        aria-label="Instagram"
-      >
-        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-          ></path>
-        </svg>
-      </a>
-
-      <!-- Facebook -->
-      <a
-        href={socialHref.facebook}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="navbar-icon-border navbar-icon flex h-9 w-9 items-center justify-center rounded-lg border transition-colors hover:border-primary hover:text-primary"
-        aria-label="Facebook"
-      >
-        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
-          ></path>
-        </svg>
-      </a>
-
-      <!-- TikTok -->
-      <a
-        href={socialHref.tiktok}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="navbar-icon-border navbar-icon flex h-9 w-9 items-center justify-center rounded-lg border transition-colors hover:border-primary hover:text-primary"
-        aria-label="TikTok"
-      >
-        <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-          <path
-            d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
-          ></path>
-        </svg>
-      </a>
-
-    </div>
-
-    <!-- Mobile menu button -->
     <button
       type="button"
-      class="navbar-icon mobile-menu-trigger rounded-lg p-2 lg:hidden"
+      id="mobile-menu-button"
+      class="nav-toggle -mr-2 flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
       aria-label="Abrir menú"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      id="mobile-menu-button"
     >
-      <svg
-        class="h-6 w-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2.8"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
+      <Icon name="menu" class="h-6 w-6" strokeWidth={2} />
     </button>
   </nav>
 
-  <!-- Mobile Navigation Drawer -->
-  <div
-    class="mobile-menu-overlay hidden lg:hidden"
-    id="mobile-menu"
-    aria-hidden="true"
-    data-state="closed"
-  >
-    <button
-      type="button"
-      class="mobile-menu-backdrop"
-      aria-label="Cerrar menú"
-      data-menu-close
-    ></button>
+  <!-- Mobile drawer -->
+  <div id="mobile-menu" class="mobile-menu hidden lg:hidden" data-state="closed">
+    <button type="button" class="mobile-menu__backdrop" aria-label="Cerrar menú" tabindex="-1" data-menu-close></button>
 
     <aside
-      class="mobile-menu-panel"
+      class="mobile-menu__panel"
       role="dialog"
       aria-modal="true"
       aria-labelledby="mobile-menu-title"
       tabindex="-1"
     >
-      <div class="flex h-16 items-center justify-between border-b border-border/70 px-5">
-        <p id="mobile-menu-title" class="text-sm font-semibold uppercase tracking-wide text-foreground">
+      <div class="flex h-16 items-center justify-between border-b border-border px-5">
+        <p id="mobile-menu-title" class="font-heading text-xs font-semibold uppercase tracking-[0.18em] text-heading">
           Menú
         </p>
-
         <button
           type="button"
-          class="flex h-10 w-10 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          class="flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-secondary hover:text-heading"
           aria-label="Cerrar menú"
           data-menu-close
         >
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
+          <Icon name="close" class="h-5 w-5" strokeWidth={2} />
         </button>
       </div>
 
-      <nav class="flex flex-1 flex-col px-5 py-6" aria-label="Navegación móvil">
-        <ul class="flex flex-col gap-2">
+      <nav class="flex flex-1 flex-col px-3 py-4" aria-label="Navegación móvil">
+        <ul class="flex flex-col">
           {
-            navLinks.map((link, index) => {
-              const isActive = currentPath === link.href || currentPath.startsWith(link.href + "/");
+            mainNavigation.map((link, index) => {
+              const active = isActive(link.href);
               return (
-                <li class="mobile-menu-item" style={`--item-index: ${index}`}>
+                <li class="mobile-menu__item" style={`--item-index: ${index}`}>
                   <a
                     href={link.href}
                     data-menu-link
+                    aria-current={active ? "page" : undefined}
                     class:list={[
-                      "flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold uppercase tracking-wide transition-all duration-200",
-                      isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                      "flex items-center justify-between rounded-md border-l-2 px-4 py-3.5 font-heading text-[0.8125rem] font-semibold uppercase tracking-wider transition-colors",
+                      active
+                        ? "border-primary bg-primary/[0.06] text-primary-strong"
+                        : "border-transparent text-heading hover:bg-secondary hover:text-primary-strong",
                     ]}
-                    aria-current={isActive ? "page" : undefined}
                   >
                     {link.label}
-                    <svg
-                      class="h-4 w-4 opacity-60"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="2"
-                    >
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-                    </svg>
+                    <Icon name="chevron-right" class="h-4 w-4 opacity-50" strokeWidth={2} />
                   </a>
                 </li>
               );
@@ -207,348 +128,288 @@ const socialHref = Object.fromEntries(publicSocialLinks.map((link) => [link.icon
           }
         </ul>
 
-        <!-- Mobile social icons -->
-        <div class="mt-auto flex items-center gap-3 border-t border-border/70 pt-5">
-        <a
-          href={socialHref.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-          aria-label="LinkedIn"
-        >
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
-            ></path>
-          </svg>
-        </a>
-        <a
-          href={socialHref.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-          aria-label="Instagram"
-        >
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-            ></path>
-          </svg>
-        </a>
-        <a
-          href={socialHref.facebook}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-          aria-label="Facebook"
-        >
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
-            ></path>
-          </svg>
-        </a>
-        <a
-          href={socialHref.tiktok}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-          aria-label="TikTok"
-        >
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-            <path
-              d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"
-            ></path>
-          </svg>
-        </a>
-      </div>
+        <div class="mt-auto border-t border-border px-2 pt-5">
+          <p class="mb-3 font-heading text-2xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Sígueme
+          </p>
+          <SocialLinks links={publicSocialLinks} size="md" />
+        </div>
       </nav>
     </aside>
   </div>
 </header>
 
-<!-- Spacer for fixed header (hidden on home page) -->
-<div class="header-spacer h-16"></div>
-
-<script>
-  const menuButton = document.getElementById("mobile-menu-button");
-  const mobileMenu = document.getElementById("mobile-menu");
-  const mobileMenuPanel = mobileMenu?.querySelector(".mobile-menu-panel") as HTMLElement | null;
-  const menuCloseControls = mobileMenu?.querySelectorAll("[data-menu-close]");
-  const menuLinks = mobileMenu?.querySelectorAll("[data-menu-link]");
-  const desktopQuery = window.matchMedia("(min-width: 1024px)");
-  let previousBodyOverflow = "";
-  let closeTimer = 0;
-
-  if (menuButton && mobileMenu) {
-    const setMenuState = (isOpen: boolean) => {
-      menuButton.setAttribute("aria-expanded", String(isOpen));
-      mobileMenu.setAttribute("aria-hidden", String(!isOpen));
-      window.clearTimeout(closeTimer);
-
-      if (isOpen) {
-        previousBodyOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        mobileMenu.classList.remove("hidden");
-        window.requestAnimationFrame(() => {
-          mobileMenu.setAttribute("data-state", "open");
-          mobileMenuPanel?.focus();
-        });
-        return;
-      }
-
-      document.body.style.overflow = previousBodyOverflow;
-      mobileMenu.setAttribute("data-state", "closed");
-      closeTimer = window.setTimeout(() => {
-        mobileMenu.classList.add("hidden");
-      }, 280);
-    };
-
-    const closeMenu = () => {
-      if (menuButton.getAttribute("aria-expanded") === "true") {
-        setMenuState(false);
-        menuButton.focus();
-      }
-    };
-
-    menuButton.addEventListener("click", () => {
-      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-      setMenuState(!isExpanded);
-    });
-
-    menuCloseControls?.forEach((control) => {
-      control.addEventListener("click", closeMenu);
-    });
-
-    menuLinks?.forEach((link) => {
-      link.addEventListener("click", () => setMenuState(false));
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
-
-      if (event.key !== "Tab" || menuButton.getAttribute("aria-expanded") !== "true") return;
-
-      const focusableElements = mobileMenu.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      );
-      const firstFocusable = focusableElements[0];
-      const lastFocusable = focusableElements[focusableElements.length - 1];
-
-      if (!firstFocusable || !lastFocusable) return;
-
-      if (event.shiftKey && document.activeElement === firstFocusable) {
-        event.preventDefault();
-        lastFocusable.focus();
-      }
-
-      if (!event.shiftKey && document.activeElement === lastFocusable) {
-        event.preventDefault();
-        firstFocusable.focus();
-      }
-    });
-
-    desktopQuery.addEventListener("change", (event) => {
-      if (event.matches) {
-        setMenuState(false);
-      }
-    });
-  }
-
-  // Scroll effect for transparent navbar
-  const header = document.getElementById("site-header");
-
-  function updateNavbar() {
-    if (!header) return;
-
-    const scrollY = window.scrollY;
-    const isHomePage = window.location.pathname === "/" || window.location.pathname === "";
-
-    if (isHomePage && scrollY < 50) {
-      // Transparent state at top of home page
-      header.classList.remove("bg-white", "shadow-sm", "navbar-scrolled");
-      header.classList.add("navbar-transparent");
-      header.setAttribute("data-transparent", "true");
-    } else {
-      // Solid state when scrolled or on other pages
-      header.classList.add("bg-white", "shadow-sm", "navbar-scrolled");
-      header.classList.remove("navbar-transparent");
-      header.setAttribute("data-transparent", "false");
-    }
-  }
-
-  // Initial check - run immediately and also on DOMContentLoaded
-  updateNavbar();
-  document.addEventListener("DOMContentLoaded", updateNavbar);
-
-  // Listen for scroll
-  window.addEventListener("scroll", updateNavbar, { passive: true });
-</script>
+{!overlay && <div class="h-[var(--nav-height)]" aria-hidden="true"></div>}
 
 <style>
-  /* Base styles - default to scrolled state */
-  .navbar-text {
-    color: var(--color-foreground);
+  /* ---- Bar states ------------------------------------------------------ */
+  .site-header {
+    height: var(--nav-height);
+    background: rgb(var(--color-background));
+    color: rgb(var(--color-heading));
+    border-bottom: 1px solid rgb(var(--color-border));
+    transition:
+      height 300ms ease,
+      background-color 300ms ease,
+      box-shadow 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease;
   }
 
-  .navbar-link {
-    color: var(--color-foreground);
+  .site-header[data-scrolled="true"] {
+    height: var(--nav-height-compact);
+    border-color: transparent;
+    box-shadow:
+      0 1px 0 rgb(var(--color-heading) / 0.06),
+      0 8px 24px -8px rgb(var(--color-heading) / 0.16);
   }
 
-  .navbar-icon {
-    color: var(--color-muted-foreground);
-  }
-
-  .navbar-icon-border {
-    border-color: var(--color-border);
-  }
-
-  .mobile-menu-trigger {
+  .site-header[data-overlay="true"][data-scrolled="false"] {
     background: transparent;
-    color: rgb(15 23 42);
-    transition: color 180ms ease;
+    border-color: transparent;
+    color: #fff;
   }
 
-  .mobile-menu-trigger:hover,
-  .mobile-menu-trigger:focus-visible {
-    color: rgb(var(--color-primary));
+  /* ---- Brand ----------------------------------------------------------- */
+  .nav-brand {
+    color: inherit;
   }
 
-  .mobile-menu-trigger:active {
-    background: transparent;
+  .nav-brand:hover {
+    color: rgb(var(--color-primary-strong));
   }
 
-  .mobile-menu-overlay {
+  .site-header[data-overlay="true"][data-scrolled="false"] .nav-brand:hover {
+    color: rgb(var(--color-primary-light));
+  }
+
+  /* ---- Links ----------------------------------------------------------- */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.5rem;
+    font-family: Montserrat, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: inherit;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: rgb(var(--color-primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* primary-strong keeps 12px text above 4.5:1 on white */
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    color: rgb(var(--color-primary-strong));
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .site-header[data-overlay="true"][data-scrolled="false"] .nav-link:hover,
+  .site-header[data-overlay="true"][data-scrolled="false"] .nav-link[aria-current="page"] {
+    color: #fff;
+  }
+
+  /* ---- Social squares -------------------------------------------------- */
+  .nav-social {
+    display: flex;
+    height: 2rem;
+    width: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    border: 1px solid rgb(var(--color-border));
+    color: rgb(var(--color-muted-foreground));
+    transition: all 300ms ease;
+  }
+
+  .site-header[data-overlay="true"][data-scrolled="false"] .nav-social {
+    border-color: rgb(255 255 255 / 0.4);
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .site-header .nav-social:hover {
+    border-color: rgb(var(--color-primary));
+    background: rgb(var(--color-primary));
+    color: #fff;
+  }
+
+  .nav-toggle {
+    color: inherit;
+  }
+
+  .nav-toggle:hover {
+    color: rgb(var(--color-primary-strong));
+  }
+
+  .site-header[data-overlay="true"][data-scrolled="false"] .nav-toggle:hover {
+    color: rgb(var(--color-primary-light));
+  }
+
+  /* ---- Mobile drawer --------------------------------------------------- */
+  .mobile-menu {
     position: fixed;
     inset: 0;
     z-index: 60;
+    color: rgb(var(--color-foreground));
   }
 
-  .mobile-menu-backdrop {
+  .mobile-menu__backdrop {
     position: absolute;
     inset: 0;
     cursor: default;
-    background: rgba(2, 6, 23, 0.58);
+    background: rgb(var(--color-dark-deep) / 0.6);
     opacity: 0;
-    backdrop-filter: blur(0);
-    transition:
-      opacity 220ms ease,
-      backdrop-filter 220ms ease;
+    transition: opacity 220ms ease;
   }
 
-  .mobile-menu-panel {
+  .mobile-menu__panel {
     position: absolute;
     top: 0;
     right: 0;
     display: flex;
-    width: min(86vw, 22rem);
-    height: 100dvh;
     flex-direction: column;
+    width: min(86vw, 21rem);
+    height: 100dvh;
     overflow-y: auto;
-    border-left: 1px solid rgb(var(--color-border) / 0.72);
-    background: rgb(var(--color-background) / 0.96);
-    box-shadow: -24px 0 70px rgba(15, 23, 42, 0.28);
+    background: rgb(var(--color-background));
+    box-shadow: -24px 0 60px rgb(var(--color-dark-deep) / 0.25);
     transform: translateX(105%);
-    transition:
-      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 280ms ease;
-    will-change: transform;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .mobile-menu-panel:focus {
+  .mobile-menu__panel:focus {
     outline: none;
   }
 
-  .mobile-menu-item {
+  .mobile-menu__item {
     opacity: 0;
-    transform: translateX(18px);
+    transform: translateX(16px);
     transition:
       opacity 240ms ease,
-      transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--item-index) * 38ms);
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--item-index) * 40ms + 60ms);
   }
 
-  .mobile-menu-overlay[data-state="open"] .mobile-menu-backdrop {
+  .mobile-menu[data-state="open"] .mobile-menu__backdrop {
     opacity: 1;
-    backdrop-filter: blur(8px);
   }
 
-  .mobile-menu-overlay[data-state="open"] .mobile-menu-panel {
+  .mobile-menu[data-state="open"] .mobile-menu__panel {
     transform: translateX(0);
   }
 
-  .mobile-menu-overlay[data-state="open"] .mobile-menu-item {
+  .mobile-menu[data-state="open"] .mobile-menu__item {
     opacity: 1;
-    transform: translateX(0);
+    transform: none;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .mobile-menu-backdrop,
-    .mobile-menu-panel,
-    .mobile-menu-item {
-      transition: none;
-    }
-  }
-
-  /* Transparent navbar styles */
-  #site-header.navbar-transparent .navbar-text {
-    color: white !important;
-  }
-
-  #site-header.navbar-transparent .navbar-link {
-    color: rgba(255, 255, 255, 0.9) !important;
-  }
-
-  #site-header.navbar-transparent .navbar-link:hover,
-  #site-header.navbar-transparent .navbar-link:focus {
-    color: #3b82f6 !important;
-  }
-
-  #site-header.navbar-transparent .navbar-icon {
-    color: rgba(255, 255, 255, 0.8) !important;
-  }
-
-  #site-header.navbar-transparent .mobile-menu-trigger {
-    color: rgba(255, 255, 255, 0.96) !important;
-  }
-
-  #site-header.navbar-transparent .navbar-icon:hover {
-    color: #3b82f6 !important;
-  }
-
-  #site-header.navbar-transparent .navbar-icon-border {
-    border-color: rgba(255, 255, 255, 0.3) !important;
-  }
-
-  /* Scrolled navbar styles */
-  .navbar-scrolled .navbar-text {
-    color: var(--color-foreground);
-  }
-
-  .navbar-scrolled .navbar-link {
-    color: var(--color-foreground);
-  }
-
-  .navbar-scrolled .navbar-link:hover {
-    color: var(--color-primary);
-  }
-
-  .navbar-scrolled .navbar-icon {
-    color: var(--color-muted-foreground);
-  }
-
-  .navbar-scrolled .navbar-icon-border {
-    border-color: var(--color-border);
-  }
-
 </style>
 
 <script>
-  // Hide spacer on home page
-  const spacer = document.querySelector(".header-spacer");
-  if (spacer && window.location.pathname === "/") {
-    spacer.classList.add("hidden");
+  const header = document.getElementById("site-header");
+  const menuButton = document.getElementById("mobile-menu-button");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  /* ---- Scrolled state (rAF-throttled, writes only on change) ------------ */
+  if (header) {
+    let ticking = false;
+    const update = () => {
+      const scrolled = String(window.scrollY > 24);
+      if (header.dataset.scrolled !== scrolled) header.dataset.scrolled = scrolled;
+      ticking = false;
+    };
+
+    update();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---- Mobile drawer: open/close, focus trap, Escape, scroll lock ------- */
+  if (menuButton && mobileMenu) {
+    const panel = mobileMenu.querySelector<HTMLElement>(".mobile-menu__panel");
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    let closeTimer = 0;
+
+    const isOpen = () => menuButton.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (open: boolean) => {
+      window.clearTimeout(closeTimer);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      document.documentElement.style.overflow = open ? "hidden" : "";
+
+      if (open) {
+        mobileMenu.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          mobileMenu.dataset.state = "open";
+          panel?.focus();
+        });
+        return;
+      }
+
+      mobileMenu.dataset.state = "closed";
+      closeTimer = window.setTimeout(() => mobileMenu.classList.add("hidden"), 300);
+    };
+
+    const close = (restoreFocus = true) => {
+      if (!isOpen()) return;
+      setOpen(false);
+      if (restoreFocus) menuButton.focus();
+    };
+
+    menuButton.addEventListener("click", () => setOpen(!isOpen()));
+    mobileMenu.querySelectorAll("[data-menu-close]").forEach((el) => el.addEventListener("click", () => close()));
+    mobileMenu.querySelectorAll("[data-menu-link]").forEach((el) => el.addEventListener("click", () => close(false)));
+    desktopQuery.addEventListener("change", (event) => event.matches && close(false));
+
+    document.addEventListener("keydown", (event) => {
+      if (!isOpen()) return;
+
+      if (event.key === "Escape") {
+        close();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = mobileMenu.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]):not([tabindex="-1"])'
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
 </script>

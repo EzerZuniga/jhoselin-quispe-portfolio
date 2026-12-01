@@ -43,7 +43,9 @@ export function formatDate(
       return formatRelativeDate(date, locale);
     }
 
-    const formatOptions = getFormatOptions(style);
+    // Content dates are date-only values (UTC midnight). Formatting them in UTC
+    // keeps the same calendar day regardless of the build machine's timezone.
+    const formatOptions = { ...getFormatOptions(style), timeZone: "UTC" };
     return new Intl.DateTimeFormat(locale, formatOptions).format(date);
   } catch (error) {
     console.error(`Error formatting date: ${dateInput}`, error);

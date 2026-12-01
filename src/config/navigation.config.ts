@@ -16,5 +16,6 @@ export const footerNavigation: NavigationLink[] = [
   { label: "Sobre mí", href: "/about" },
   { label: "Proyectos", href: "/projects" },
   { label: "Formación", href: "/events" },
+  { label: "Blog", href: "/blog" },
   { label: "Contacto", href: "/contact" },
 ];

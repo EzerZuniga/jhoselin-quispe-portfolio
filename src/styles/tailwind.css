@@ -2,28 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============================================
-   Custom Base Styles - Inspired by naisser.com
-   ============================================ */
 @layer base {
   :root {
-    /* Light mode - naisser.com color palette */
+    color-scheme: light;
+
     --color-background: 255 255 255;
-    --color-foreground: 51 51 51;
-    --color-muted: 128 128 128;
-    --color-muted-foreground: 102 102 102;
-    --color-border: 230 235 245;
+    --color-foreground: 51 65 85;
+    --color-heading: 11 31 58;
+    --color-muted: 148 163 184;
+    --color-muted-foreground: 82 96 117;
+    --color-border: 226 232 240;
     --color-card: 255 255 255;
-    --color-card-foreground: 51 51 51;
-    --color-primary: 33 150 243;
+    --color-card-foreground: 51 65 85;
+
+    --color-primary: 45 132 251;
+    --color-primary-strong: 31 108 214;
+    --color-primary-light: 140 188 255;
     --color-primary-foreground: 255 255 255;
-    --color-secondary: 245 248 252;
-    --color-secondary-foreground: 51 51 51;
-    --color-accent: 33 150 243;
+
+    --color-secondary: 245 247 250;
+    --color-secondary-foreground: 51 65 85;
+    --color-accent: 45 132 251;
     --color-accent-foreground: 255 255 255;
-    --color-success: 76 175 80;
-    --color-warning: 255 152 0;
-    --color-error: 244 67 54;
+
+    --color-dark: 16 37 66;
+    --color-dark-deep: 9 24 46;
+
+    --color-success: 21 128 61;
+    --color-warning: 255 193 7;
+    --color-error: 220 53 69;
+
+    --nav-height: 5rem;
+    --nav-height-compact: 4rem;
   }
 
   * {
@@ -31,200 +41,199 @@
   }
 
   html {
-    @apply scroll-smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: var(--nav-height-compact);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    @apply bg-background font-sans text-[0.9375rem] leading-relaxed text-foreground antialiased;
   }
 
-  body,
-  header,
-  section,
-  article,
-  aside,
-  button,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-semibold leading-tight text-heading;
+  }
+
   a {
-    transition:
-      background-color 200ms ease,
-      border-color 200ms ease,
-      color 200ms ease,
-      box-shadow 200ms ease;
+    @apply transition-colors duration-200;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    @apply outline outline-2 outline-offset-2 outline-primary;
   }
 
   ::selection {
-    @apply bg-primary/20 text-foreground;
+    @apply bg-primary/20 text-heading;
   }
 }
 
-/* ============================================
-   Custom Components - naisser.com Style
-   ============================================ */
 @layer components {
-  /* Container utility */
   .container-custom {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
   }
 
-  /* Section spacing */
   .section {
     @apply py-16 md:py-20 lg:py-24;
   }
 
-  /* Section title style like naisser.com */
-  .section-title {
-    @apply text-xl sm:text-2xl md:text-3xl font-bold text-foreground;
+  .section--gray {
+    @apply bg-secondary;
   }
 
-  /* Prose for content */
-  .prose-custom {
-    @apply prose prose-neutral max-w-none
-      prose-headings:font-semibold prose-headings:tracking-tight
-      prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-      prose-img:rounded-xl;
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-md border px-6 py-2.5 font-heading text-[0.8125rem] font-semibold uppercase tracking-wide focus-visible:outline-offset-4 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60;
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      color 200ms ease;
   }
 
-  /* naisser.com style service card */
-  .service-card {
-    @apply bg-white rounded-xl border border-border/50 p-5 sm:p-6 text-center transition-all duration-300;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
-  }
-
-  .service-card:hover {
-    @apply border-primary/30;
-    box-shadow: 0 8px 30px rgba(33, 150, 243, 0.1);
-    transform: translateY(-4px);
-  }
-
-  .service-card-icon {
-    @apply w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-4 text-primary;
-  }
-
-  .service-card-title {
-    @apply text-base font-semibold text-foreground mb-2;
-  }
-
-  .service-card-description {
-    @apply text-muted-foreground text-xs sm:text-sm leading-relaxed;
-  }
-
-  /* Hero circular image style like naisser.com */
-  .hero-image-circle {
-    @apply w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 rounded-full mx-auto;
-    @apply border-4 border-white/90 shadow-2xl overflow-hidden;
-    @apply bg-white;
-  }
-
-  /* Professional card style */
-  .card-professional {
-    @apply bg-card rounded-2xl border border-border p-6 md:p-8 shadow-sm hover:shadow-lg transition-all duration-300;
-  }
-
-  /* Timeline item style */
-  .timeline-item {
-    @apply relative pl-8 pb-8 border-l-2 border-primary/30 last:pb-0;
-  }
-
-  .timeline-item::before {
-    @apply absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-background content-[''];
-  }
-
-  /* Stats counter style */
-  .stat-counter {
-    @apply text-2xl sm:text-3xl md:text-4xl font-bold text-primary;
-  }
-
-  .stat-label {
-    @apply text-sm text-muted-foreground uppercase tracking-wider mt-1;
-  }
-
-  /* Button styles - naisser.com style */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 bg-primary text-white rounded-full text-sm font-medium hover:bg-primary/90 transition-all duration-200;
-    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
-  }
-
-  .btn-primary:hover {
-    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
-    transform: translateY(-2px);
-  }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-8 py-3 bg-secondary text-secondary-foreground rounded-full font-medium hover:bg-secondary/80 transition-all duration-200;
+    @apply btn border-primary-strong bg-primary-strong text-white hover:brightness-95;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 border-2 border-primary text-primary rounded-full text-sm font-medium hover:bg-primary hover:text-white transition-all duration-200;
+    @apply btn border-primary-strong bg-transparent text-primary-strong hover:bg-primary-strong hover:text-white;
   }
 
-  /* Skill bar */
-  .skill-bar {
-    @apply h-2.5 bg-secondary rounded-full overflow-hidden;
+  .btn-light {
+    @apply btn border-white/70 bg-transparent text-white hover:border-white hover:bg-white hover:text-heading;
   }
 
-  .skill-bar-fill {
-    @apply h-full bg-primary rounded-full transition-all duration-1000;
+  .btn-sm {
+    @apply min-h-[2.25rem] px-4 py-2 text-xs;
   }
 
-  /* Skip link */
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-primary-strong hover:gap-2.5 hover:text-primary;
+    transition:
+      gap 200ms ease,
+      color 200ms ease;
+  }
+
+  .card {
+    @apply rounded-md border border-border bg-card shadow-card-sm;
+    transition:
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms ease,
+      border-color 300ms ease;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-transparent hover:shadow-card;
+  }
+
+  .card-hover:has(a:focus-visible) {
+    @apply -translate-y-1 shadow-card outline outline-2 outline-offset-2 outline-primary;
+  }
+
+  .card-hover a:focus-visible {
+    outline: none;
+  }
+
+  .offer {
+    @apply card card-hover relative overflow-hidden px-6 py-8 text-center;
+  }
+
+  .offer::after {
+    content: "";
+    @apply absolute bottom-0 left-1/2 h-0.5 w-[30%] -translate-x-1/2 bg-border transition-all duration-300;
+  }
+
+  .offer:hover::after,
+  .offer:focus-within::after {
+    @apply w-[90%] bg-primary;
+  }
+
+  .offer__icon-bg {
+    @apply pointer-events-none absolute bottom-2 right-2 h-12 w-12 text-heading opacity-[0.03] transition-all duration-300;
+  }
+
+  .offer:hover .offer__icon-bg {
+    @apply h-32 w-32 text-primary opacity-[0.06];
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded border border-border bg-secondary px-2 py-0.5 text-xs font-medium text-foreground;
+  }
+
+  .eyebrow {
+    @apply font-heading text-xs font-semibold uppercase tracking-[0.18em] text-primary-strong;
+  }
+
+  .eyebrow-light {
+    @apply eyebrow text-primary-light;
+  }
+
+  .form-label {
+    @apply mb-1.5 block font-heading text-[0.8125rem] font-semibold text-heading;
+  }
+
+  .form-control {
+    @apply block w-full rounded-md border border-border bg-white px-4 py-3 text-[0.9375rem] text-heading transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground/80 focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/20;
+  }
+
+  .form-control:user-invalid {
+    @apply border-error focus:ring-error/20;
+  }
+
+  .prose-custom {
+    @apply prose max-w-none text-foreground prose-headings:font-heading prose-headings:font-semibold prose-headings:text-heading prose-h2:mt-10 prose-h2:text-2xl prose-h3:text-lg prose-a:text-primary-strong prose-a:no-underline hover:prose-a:underline prose-strong:text-heading prose-li:marker:text-primary prose-img:rounded-md;
+  }
+
   .skip-link {
-    @apply fixed top-4 left-4 z-[9999] -translate-y-20 rounded-lg bg-primary px-4 py-2 text-primary-foreground font-medium shadow-lg transition-transform duration-200 focus:translate-y-0;
-  }
-
-  /* Badge styles */
-  .badge-primary {
-    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium bg-primary/10 text-primary;
+    @apply fixed left-4 top-4 z-[9999] -translate-y-24 rounded-md bg-primary-strong px-4 py-2 font-medium text-white shadow-lg transition-transform duration-200 focus:translate-y-0;
   }
 }
 
-/* ============================================
-   Custom Utilities
-   ============================================ */
 @layer utilities {
-  /* Hide scrollbar */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* Text balance */
   .text-balance {
     text-wrap: balance;
   }
 
-  /* Tech pattern background for hero - like naisser.com */
-  .tech-pattern-bg {
-    background-color: rgb(55, 71, 90);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M20 20h10v10H20zM50 20h10v10H50zM80 20h10v10H80zM20 50h10v10H20zM50 50h10v10H50zM80 50h10v10H80zM20 80h10v10H20zM50 80h10v10H50zM80 80h10v10H80z'/%3E%3C/g%3E%3C/svg%3E");
+  .bg-dots {
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--reveal-delay, 0) * 80ms);
   }
 
-  /* Animated lines for hero background */
-  .hero-lines {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
   }
 
-  .hero-lines::before {
-    content: '';
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    top: -50%;
-    left: -50%;
-    background-image: 
-      linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.03) 49.5%, rgba(255,255,255,0.03) 50.5%, transparent 50.5%),
-      linear-gradient(0deg, transparent 49.5%, rgba(255,255,255,0.03) 49.5%, rgba(255,255,255,0.03) 50.5%, transparent 50.5%);
-    background-size: 80px 80px;
+  .js [data-reveal] .skill-fill {
+    transform: scaleX(0);
   }
+
+  .js [data-reveal].is-visible .skill-fill {
+    transform: scaleX(1);
+  }
+}
+
+.skill-fill {
+  transform-origin: left center;
+  transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
 }

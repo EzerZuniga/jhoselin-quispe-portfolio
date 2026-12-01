@@ -10,6 +10,11 @@ interface Props {
   publishedAt?: string;
   showFooter?: boolean;
   noIndex?: boolean;
+  /**
+   * The page starts with a dark hero/PageHeader: the navbar renders
+   * transparent on top of it and no spacer is added.
+   */
+  navOverlay?: boolean;
 }
 
 const {
@@ -20,6 +25,7 @@ const {
   publishedAt,
   showFooter = true,
   noIndex = false,
+  navOverlay = false,
 }: Props = Astro.props;
 ---
 
@@ -31,25 +37,16 @@ const {
   publishedAt={publishedAt}
   noIndex={noIndex}
 >
-  <!-- Skip link for accessibility -->
-  <a href="#main" class="skip-link" slot="skip">
-    Ir al contenido principal
-  </a>
+  <a href="#main" class="skip-link" slot="skip">Ir al contenido principal</a>
 
-  <!-- Navigation -->
-  <Navbar />
+  <Navbar overlay={navOverlay} />
 
-  <!-- Main content area -->
-  <main id="main" class="flex-1">
+  <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
     <slot />
   </main>
 
-  <!-- Footer -->
   {showFooter && <Footer />}
 
-  <!-- Slot for additional head content -->
   <slot name="head" slot="head" />
-
-  <!-- Slot for additional scripts -->
   <slot name="scripts" slot="scripts" />
 </BaseLayout>
